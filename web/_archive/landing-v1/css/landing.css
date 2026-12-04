@@ -1,0 +1,82 @@
+/* DevFest Open Lima 2026 — landing layout.
+   Components come from bundle.css (design system). This file only lays out sections.
+   Mobile-first: tablet ≥641px, desktop ≥1025px. */
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+img { max-width: 100%; }
+
+.wrap { width: 100%; max-width: calc(var(--content-max) + 2 * var(--page-x)); margin: 0 auto; padding: 0 var(--page-x); }
+.section { padding: var(--section-y) 0; scroll-margin-top: 80px; }
+.section--surface { background: var(--bg-surface); border-top: var(--border-ui) solid var(--ink-primary); border-bottom: var(--border-ui) solid var(--ink-primary); }
+
+.section__head { display: flex; flex-direction: column; gap: var(--stack-related); margin-bottom: var(--block); max-width: 640px; }
+.eyebrow { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-meta); line-height: var(--lh-meta); letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-green-dark); }
+.h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: -0.02em; text-wrap: balance; }
+.lead { margin: 0; color: var(--ink-secondary); }
+
+/* Sticky navbar */
+.site-nav { position: sticky; top: 0; z-index: 10; }
+
+/* ===================== Hero ===================== */
+.hero { position: relative; overflow: hidden; padding: var(--space-10) 0 0; }
+.hero__grid { display: grid; gap: var(--block); align-items: center; }
+.hero__copy { display: flex; flex-direction: column; align-items: center; gap: var(--stack-group); text-align: center; }
+.hero__presents { margin: 0; font-size: var(--fs-meta); line-height: var(--lh-meta); font-weight: 600; color: var(--ink-secondary); }
+.hero .df-logo { max-width: 480px; }
+.hero__tagline { margin: 0; max-width: 34ch; font-family: var(--font-display); font-weight: 500; font-size: var(--fs-title); line-height: var(--lh-title); text-wrap: balance; }
+.hero__facts { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); }
+.hero__facts .df-place { text-align: left; }
+.hero__cta { display: flex; flex-direction: column; align-items: center; gap: var(--space-6); margin-top: var(--space-2); }
+.hero__art { position: relative; margin: 0 calc(-1 * var(--page-x)); }
+.hero__art svg { display: block; width: 100%; height: auto; }
+.hero__dino { position: absolute; left: 61%; bottom: 7%; width: 64px; height: 48px; image-rendering: pixelated; }
+@media (min-width: 641px) {
+  .hero__art { margin: 0 auto; width: 100%; max-width: 560px; }
+  .hero__dino { width: 80px; height: 60px; }
+}
+@media (min-width: 1025px) {
+  .hero { padding-top: var(--space-12); }
+  .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hero__copy, .hero__facts, .hero__cta { align-items: flex-start; text-align: left; }
+  .hero__art { margin: 0 0 0 auto; align-self: end; }
+}
+
+/* ===================== Call for Speakers ===================== */
+.cfs { padding: var(--section-y) 0 0; }
+
+/* ===================== Tracks ===================== */
+.df-card__mark { color: var(--ink-primary); }
+.df-card--ai .df-card__mark, .df-card--security .df-card__mark { color: var(--on-brand); }
+
+/* ===================== Ubicación ===================== */
+.venue { display: grid; gap: var(--gutter); }
+.venue__card { display: flex; flex-direction: column; gap: var(--stack-group); padding: var(--space-6); background: var(--bg-surface); border: var(--border-ui) solid var(--ink-primary); border-radius: var(--radius-card); }
+.venue__list { display: grid; gap: var(--space-4); margin: 0; }
+.venue__item { display: flex; gap: var(--space-3); align-items: flex-start; }
+.venue__item svg { width: var(--icon-lg); height: var(--icon-lg); flex: none; color: var(--brand-green-dark); }
+.venue__item dt { font-family: var(--font-display); font-weight: 700; }
+.venue__item dd { margin: 0; color: var(--ink-secondary); }
+.venue__mascot { display: grid; place-items: center; padding: var(--space-6); background: var(--tint-green); border: var(--border-ui) solid var(--ink-primary); border-radius: var(--radius-card); }
+.venue__mascot img { width: 128px; height: 96px; image-rendering: pixelated; }
+.venue__mascot p { margin: var(--space-4) 0 0; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-title); line-height: var(--lh-title); text-align: center; }
+@media (min-width: 641px) { .venue { grid-template-columns: 3fr 2fr; } .venue__card { padding: var(--space-8); } }
+
+/* ===================== Pasa la voz ===================== */
+.share { display: flex; flex-direction: column; align-items: center; gap: var(--stack-group); text-align: center; }
+.share .section__head { align-items: center; margin-bottom: 0; }
+.share__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); }
+.share__status { min-height: var(--lh-meta); margin: 0; font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--brand-green-dark); font-weight: 600; }
+
+/* ===================== Footer ===================== */
+.footer { padding: var(--block) 0; }
+.footer__inner { display: flex; flex-direction: column; align-items: center; gap: var(--stack-group); text-align: center; }
+.footer__logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-8); }
+.footer__logos img { display: block; height: 48px; width: auto; }
+.footer__note { margin: 0; font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--ink-secondary); }
+@media (min-width: 1025px) { .footer__inner { flex-direction: row; justify-content: space-between; text-align: left; } }
+
+/* Mobile: the sticker stacks so the number and the text stay readable. */
+@media (max-width: 640px) {
+  .hero .df-sticker { flex-direction: column; gap: var(--space-2); }
+}

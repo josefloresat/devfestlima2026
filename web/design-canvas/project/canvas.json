@@ -1,0 +1,134 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-03T02:08:00Z"
+  },
+  "title": "DevFest Open Lima 2026 — Landing",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 7800,
+      "title": "Desktop · 1440",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Tablet.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 768,
+      "h": 9800,
+      "title": "Tablet · 768",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Mobile.dc.html": {
+      "x": 2368,
+      "y": 0,
+      "w": 375,
+      "h": 14000,
+      "title": "Mobile · 375",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Tablet.dc.html",
+    "Mobile.dc.html"
+  ],
+  "notes": {
+    "ix-nav": {
+      "x": -560,
+      "y": 0,
+      "w": 480,
+      "text": "01 · NAVBAR · STICKY\nQueda fija arriba al hacer scroll. Links con ancla y subrayado verde en hover; resalta la sección visible (scroll-spy). En tablet y mobile: menú desplegable que se cierra con Esc o al elegir un link. Botón Regístrate → Bevy.",
+      "color": "green"
+    },
+    "ix-hero": {
+      "x": -560,
+      "y": 220,
+      "w": 480,
+      "text": "02 · HERO\nNieve cayendo y símbolos del flyer flotando. Título, datos y Catedral entran en cascada al cargar. Los días y el +3,000 cuentan desde 0. Gorritos navideños en el logo y la D. Calendario con fecha y lugar; «Cómo llegar» baja a Ubicación.",
+      "color": "green"
+    },
+    "ix-cfs": {
+      "x": -560,
+      "y": 1250,
+      "w": 480,
+      "text": "03 · CALL FOR SPEAKERS · TEMPORAL\nSe oculta sola el domingo 06/12 a las 23:59 (Lima). Contador de cierre en vivo. El botón abre el formulario de Google.",
+      "color": "orange"
+    },
+    "ix-tracks": {
+      "x": -560,
+      "y": 1650,
+      "w": 480,
+      "text": "04 · TRACKS · LUCES DE NAVIDAD\nCada track cuelga de un cable como una luz. Los focos se prenden de a uno (rojo, verde, dorado) en bucle de 4.8 s. Sin filtro. Con «reducir movimiento» quedan todos prendidos y quietos.",
+      "color": "green"
+    },
+    "ix-agenda": {
+      "x": -560,
+      "y": 2200,
+      "w": 480,
+      "text": "05 · AGENDA · SE HABILITA CON CHARLAS CONFIRMADAS\nAuditorio + Salón 1, 2 y 3, de 9:00 a 18:00. Chips para ver un solo espacio. Cada espacio indica qué track(s) lleva. Día del evento: marcar «En vivo ahora» y botón «Agregar a mi calendario».",
+      "color": "orange"
+    },
+    "ix-speakers": {
+      "x": -560,
+      "y": 3300,
+      "w": 480,
+      "text": "06 · SPEAKERS · SE HABILITA AL CERRAR EL CFS\nTarjetas aparecen al hacer scroll. Pendiente: modal con bio, charla y redes del speaker.",
+      "color": "orange"
+    },
+    "ix-ubicacion": {
+      "x": -560,
+      "y": 4700,
+      "w": 480,
+      "text": "07 · UBICACIÓN\nDatos con íconos (lugar, dirección, fecha). «Cómo llegar» abre Google Maps. «Copiar dirección» copia con confirmación. Mapa embebido pendiente.",
+      "color": "green"
+    },
+    "ix-sponsors": {
+      "x": -560,
+      "y": 5450,
+      "w": 480,
+      "text": "08 · LO HACEN POSIBLE\nSolo los dos organizadores: GDG Open y GDG Cloud Lima. Sin sponsors por ahora.",
+      "color": "green"
+    },
+    "ix-faq": {
+      "x": -560,
+      "y": 5750,
+      "w": 480,
+      "text": "09 · FAQ · FONDO ROJO\nAcordeón: una pregunta abierta a la vez. Seis preguntas, todas con datos confirmados.",
+      "color": "green"
+    },
+    "ix-share": {
+      "x": -560,
+      "y": 6600,
+      "w": 480,
+      "text": "10 · PASA LA VOZ\nBotones para Facebook, X y LinkedIn. Tarjeta de vista previa del post; se endereza al pasar el mouse.",
+      "color": "green"
+    },
+    "ix-footer": {
+      "x": -560,
+      "y": 7250,
+      "w": 480,
+      "text": "11 · FOOTER\nLinks internos con ancla y botón de registro. Sin redes ni contacto hasta tener los datos.",
+      "color": "green"
+    }
+  },
+  "designSystems": [
+    {
+      "title": "DevFest Open Lima 2026",
+      "namespace": "devfest",
+      "artifact": "https://claude.ai/artifact/XVmvme9ECuQaGx4j5bGwPT",
+      "version": null,
+      "copiedAt": "2026-12-03T02:07:03Z"
+    }
+  ]
+}

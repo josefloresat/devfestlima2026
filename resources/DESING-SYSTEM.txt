@@ -1,0 +1,136 @@
+# DevFest Open Lima 2026 — Web Design System & UI Guidelines
+
+- *Version:* 2.0.0 (Edición Navideña / Oficial Consolidada)
+- *Event:* DevFest Open Lima 2026
+- *Organizers:* GDG Open Lima & GDG Cloud Lima
+- *Date:* 19 de diciembre de 2026
+- *Location:* Casa de la Juventud y la Cultura (Av. Argentina 2430, Callao)
+- *Registration URL:* https://gdg.community.dev/e/m87s7r/
+
+---
+
+## 1. Filosofía y Dirección Visual
+
+El diseño web combina el estilo *Neo-Brutalismo Suave (Soft Neo-Brutalism) / Flat Vectorial* de los brand guides de Google Developer Groups con la identidad local de Lima/Callao y una atmósfera festiva de diciembre.
+
+* *Estética:* Ilustraciones vectoriales limpias, colores planos, geometrías simples y bordes negros definidos pero sutiles (1.5px a 2px).
+* *Atmósfera:* Tecnológica, comunitaria, cálida y festiva (detalles navideños ligeros sin saturar).
+* *Regla de Oro:* El fondo claro (Off-White) debe predominar para garantizar legibilidad absoluta, mientras que el *Verde GDG* actúa como ancla visual principal. Evitar sombras difuminadas pesadas (box-shadows con blur), texturas fotográficas o degradados complejos.
+
+---
+
+## 2. Sistema de Color (Tokens CSS)
+
+### Paleta Principal
+| Token | Hex | Uso Principal |
+| :--- | :--- | :--- |
+| --color-bg-primary | #F8F8F5 | Fondo principal de la web (Off-White cálido) |
+| --color-bg-surface | #FFFFFF | Tarjetas, modales, contenedores elevados |
+| --color-brand-green | #33A853 | Color principal de marca, corchetes, botones CTA, badges |
+| --color-brand-green-dark | #23853E | Estados :hover, colinas/lomas en profundidad |
+| --color-ink-primary | #202124 | Títulos principales, texto principal y bordes/contornos |
+| --color-ink-secondary | #4A4D52 | Subtítulos, descripciones y metadatos |
+
+### Paleta Secundaria y Acentos (Recursos Gráficos y Navidad)
+| Token | Hex | Uso Específico |
+| :--- | :--- | :--- |
+| --color-accent-blue | #4285F4 | Símbolos de código (//, +), luces navideñas, detalles tech |
+| --color-accent-yellow | #FBBC04 | Flechas (→), estrellas, luces, regalos |
+| --color-accent-red | #EA4335 | Gorro de Santa, lazos, estrellas, luces navideñas |
+| --color-accent-pink | #F28AB2 | Acentos geométricos menores |
+| --color-tint-green | #CEEAD6 | Formas orgánicas de fondo (blobs/semicírculos) |
+| --color-tint-blue | #D2E3FC | Nubes vectoriales, copos de nieve (❄️), nieve acumulada |
+| --color-tint-cream | #FFF4D6 | Detalles decorativos y arquitectura (Catedral) |
+
+### Proporción de Color en Pantalla
+* *60%* Off-White / Blanco (#F8F8F5 / #FFFFFF)
+* *22%* Verde GDG (#33A853 / #CEEAD6)
+* *12%* Dark Charcoal (#202124)
+* *6%* Colores de acento (Azul, Amarillo, Rojo, Celeste)
+
+---
+
+## 3. Tipografía
+
+Se utiliza una familia tipográfica geométrica, moderna y altamente legible en dispositivos móviles y escritorio.
+
+* *Font Family:* 'Google Sans', 'Plus Jakarta Sans', 'Inter', sans-serif.
+* *Font Mono (Opcional para snippets/tags):* 'JetBrains Mono', 'Fira Code', monospace.
+
+### Escala Tipográfica
+| Rol | Weight | Size (Desktop / Mobile) | Line Height | Letter Spacing |
+| :--- | :--- | :--- | :--- | :--- |
+| *Hero Title (DevFest)* | 800 (ExtraBold) | 4.5rem (72px) / 3rem (48px) | 1.05 | -0.03em |
+| *Hero Subtitle (Open Lima 2026)* | 500 (Medium) | 1.75rem (28px) / 1.25rem (20px) | 1.2 | -0.01em |
+| *H1 / Section Title* | 700 (Bold) | 2.5rem (40px) / 1.875rem (30px) | 1.2 | -0.02em |
+| *H2 / Card Title* | 700 (Bold) | 1.5rem (24px) / 1.25rem (20px) | 1.3 | -0.01em |
+| *Body / Copy* | 400 (Regular) | 1rem (16px) / 0.95rem (15px) | 1.6 | 0 |
+| *Badges / Buttons* | 700 (Bold) | 1rem (16px) / 0.9rem (14px) | 1 | 0.02em |
+
+---
+
+## 4. Geometría, Bordes y Formas (UI Components)
+
+El lenguaje de formas es clave para mantener la coherencia con los flyers aprobados:
+
+### 4.1. Contenedores y Píldoras (Pills)
+* *Píldora de Subtítulo (Open Lima 2026):*
+  * Fondo: #FFFFFF o transparente sobre #F8F8F5.
+  * Borde: *Un solo borde uniforme* de 2px solid #33A853 (sin doble línea ni contorno negro).
+  * Border Radius: 9999px (Full pill).
+  * Padding: 8px 32px.
+* *Botones Principales (CTA - Ej: ¡REGÍSTRATE! →):*
+  * Fondo: #33A853.
+  * Texto: #FFFFFF en mayúsculas y negrita.
+  * Border Radius: 9999px (Full pill).
+  * Hover: Transición suave a #23853E con ligero desplazamiento vertical (transform: translateY(-2px)).
+* *Badges Informativos (Ej: Fecha):*
+  * Fondo: #33A853, texto #FFFFFF, icono blanco a la izquierda separado por una línea vertical blanca (1px solid rgba(255,255,255,0.5)).
+  * Border Radius: 9999px.
+
+### 4.2. Tarjetas (Cards para Tracks, Speakers, Agenda)
+* *Fondo:* #FFFFFF.
+* *Borde:* 2px solid #202124 (borde fino y definido, igual que los corchetes del logo).
+* *Border Radius:* 20px a 24px.
+* *Sombra (Opcional estilo Flat):* 4px 4px 0px #202124 o 4px 4px 0px #33A853 (sombra sólida sin difuminado, nunca blur).
+
+---
+
+## 5. Identidad del Logotipo y Activos Gráficos
+
+### 5.1. Estructura del Logo Principal
+* *Composición:* Los corchetes verdes { } (#33A853) con contorno negro fino (2px solid #202124) deben abarcar verticalmente tanto la palabra *DevFest* como la píldora inferior *Open Lima 2026*.
+* *Toque Festivo (Versión Diciembre):* Un gorro de Santa vectorial en la esquina superior izquierda del corchete { y un lazo rojo en la esquina superior derecha del corchete }.
+
+### 5.2. Recursos Gráficos de Fondo (Floating Vectors)
+Se distribuyen de forma espaciada y equilibrada en los márgenes (nunca detrás de bloques de texto densos para no afectar la lectura):
+* *Símbolos de Código:* { }, //, +, * (asterisco de 8 puntas), # (hash verde con borde negro), ; (punto y coma amarillo), matriz de puntos verdes (:::). *Nota: No usar el símbolo </>.*
+* *Elementos Navideños:* Guirnalda superior de luces de colores (rojo, amarillo, azul, verde), copos de nieve celestes (#D2E3FC), estrellas de 5 puntas con borde negro, y acumulación sutil de nieve en la parte superior de botones/badges principales.
+
+### 5.3. Ilustración de Footer / Hero Base
+* *Composición:* Silueta vectorial plana de la Catedral de Lima y arquitectura colonial en tonos crema (#FFF4D6 / #EFE4C8), acompañada de palmeras y pinos navideños.
+* *Base:* Una colina o loma curva verde (#33A853 y #23853E) en la parte inferior izquierda que enmarca la escena y sostiene cajas de regalo ilustradas. Nota: No incluir mar ni faros.
+
+---
+
+## 6. Estructura Recomendada de la Landing Page
+
+1. *Navbar:* Minimalista, fondo #F8F8F5 con borde inferior sutil (1px solid rgba(32,33,36,0.1)). Logo compacto a la izquierda, enlaces de navegación (Tracks, Agenda, Ubicación, Organizadores) y botón píldora Regístrate a la derecha.
+2. *Hero Section:*
+   * Guirnalda navideña superior sutil.
+   * Presentadores: GDG Open Lima | GDG Cloud Lima + Presentan:.
+   * Logo central grande { DevFest [Open Lima 2026] }.
+   * Lema oficial: "Crea, protege y escala: desarrolladores y creadores en la era de los agentes."
+   * Píldora de fecha (19 DE DICIEMBRE DE 2026) + Ubicación (Casa de la Juventud y la Cultura, Av. Argentina 2430, Callao).
+   * CTA Principal + Ilustración de la Catedral con loma verde en la base del Hero.
+3. *Banner de Hito / Social Proof:* Contador destacado estilo sticker: ¡Ya somos más de 2,800 registrados!.
+4. *Sección Tracks (Grid 3x2):* Tarjetas con borde negro fino (2px solid #202124) y acentos de color por categoría:
+   * Artificial Intelligence (IA)
+   * Web Development
+   * Cloud
+   * Mobile
+   * Cybersecurity
+   * Tech Skills & No Code
+5. *Call for Speakers (Banner CTA):* Contenedor horizontal con fondo #FFFFFF, borde negro de 2px, llamando a postular charlas.
+6. *Ubicación & Mapa:* Tarjeta con dirección exacta en el Callao e integración limpia de mapa.
+7. *Footer:* Cierre con la loma verde inferior, logos oficiales de *GDG Open Lima* y *GDG Cloud Lima*, enlaces a redes sociales y enlace directo al registro en Bevy.

@@ -1,0 +1,53 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>DevFest Open Lima 2026</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg-primary); color:var(--ink-primary); font-family:var(--font-display); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .band { position:absolute; top:0; left:0; width:960px; height:112px; }
+  .band svg { display:block; width:960px; height:112px; }
+  .brand { fill:var(--brand-green); }
+  .deep { fill:var(--ink-primary); }
+  .tint { fill:var(--tint-green); }
+  .sun { fill:var(--accent-yellow); }
+  .sky { fill:var(--tint-blue); }
+  .pill { rx:var(--radius-pill); }
+  .dot { fill:var(--brand-green); }
+  .words { position:absolute; left:24px; right:24px; bottom:24px; }
+  .name { margin:0; font-size:64px; line-height:.95; font-weight:800; letter-spacing:-.03em; color:var(--ink-primary); }
+  .tag { margin:8px 0 0 2px; font-family:var(--font-body); font-size:14px; line-height:20px; color:var(--ink-secondary); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="band" aria-hidden="true">
+<svg viewBox="0 0 960 112" width="960" height="112">
+<!--
+  blocks      brand-green slab 312x80 bleeding off the top (identity, largest) · ink-primary 192x64 · tint-green 160x80 · accent-yellow pill 96x32 once · tint-blue 128x48 — about a third of 960x288
+  arrangement a strip of unequal pill-cornered bands hanging from the top edge, like the light garland, bottoms staggered
+  pattern     the green dot matrix (":::") from the floating vectors, 3 rows at a space-4 pitch over the tint block
+  scales      sides in space-4/space-8 multiples; gutters space-4; dot pitch space-4; ends radius-pill (rx = half the short side)
+-->
+<rect class="brand" x="0" y="-48" width="312" height="128" rx="40"/>
+<rect class="deep" x="328" y="-32" width="192" height="96" rx="32"/>
+<rect class="tint" x="536" y="-48" width="160" height="128" rx="40"/>
+<rect class="sun" x="712" y="32" width="96" height="32" rx="16"/>
+<rect class="sky" x="824" y="-24" width="136" height="72" rx="24"/>
+<g class="dot">
+<circle cx="568" cy="24" r="4"/><circle cx="584" cy="24" r="4"/><circle cx="600" cy="24" r="4"/><circle cx="616" cy="24" r="4"/><circle cx="632" cy="24" r="4"/><circle cx="648" cy="24" r="4"/><circle cx="664" cy="24" r="4"/>
+<circle cx="568" cy="40" r="4"/><circle cx="584" cy="40" r="4"/><circle cx="600" cy="40" r="4"/><circle cx="616" cy="40" r="4"/><circle cx="632" cy="40" r="4"/><circle cx="648" cy="40" r="4"/><circle cx="664" cy="40" r="4"/>
+<circle cx="568" cy="56" r="4"/><circle cx="584" cy="56" r="4"/><circle cx="600" cy="56" r="4"/><circle cx="616" cy="56" r="4"/><circle cx="632" cy="56" r="4"/><circle cx="648" cy="56" r="4"/><circle cx="664" cy="56" r="4"/>
+</g>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">DevFest Open Lima 2026</h1>
+<p class="tag">Crea, protege y escala: desarrolladores y creadores en la era de los agentes.</p>
+</div>
+</div>
+</body>
+</html>

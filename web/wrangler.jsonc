@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Static landing served as Workers static assets. Deploy from web/: npx wrangler deploy
+  "name": "devfest-open-lima-2026",
+  "account_id": "5cc7946e855a32aa0f64643eec70914a",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "assets": { "directory": "./landing" }
+}

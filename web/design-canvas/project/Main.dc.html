@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>DevFest Open Lima 2026 — Landing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Sofia+Sans+Extra+Condensed:wght@700;800;900&amp;display=swap">
+<style>
+body{margin:0;background:#F8F8F5}
+a{color:#202124}a:hover{color:#23853E}
+.page{container-type:inline-size;font-family:Inter,system-ui,sans-serif;color:#202124;background:#F8F8F5;font-size:16px;line-height:24px}
+.wrap{padding-left:clamp(20px,3.4cqi,48px);padding-right:clamp(20px,3.4cqi,48px)}
+.sec{padding-top:clamp(56px,6.4cqi,96px);padding-bottom:clamp(56px,6.4cqi,96px);border-bottom:2px solid #202124}
+.display{margin:0;font-family:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;line-height:.86}
+.h2{font-size:clamp(56px,7cqi,112px)}
+.eyebrow{margin:0;font-weight:800;font-size:14px;line-height:20px;letter-spacing:.08em;text-transform:uppercase}
+.big{font-family:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;font-weight:900;line-height:.9;text-transform:uppercase}
+.lead{margin:0;font-size:18px;line-height:28px;font-weight:500;color:#4A4D52}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 64px;margin-bottom:clamp(32px,3.4cqi,48px)}
+.pending{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border:2px dashed #4A4D52;border-radius:9999px;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#4A4D52}
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;border:2px solid #202124;border-radius:9999px;font-weight:800;text-decoration:none;cursor:pointer;transition:background-color 120ms,color 120ms,transform 120ms}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.btn--green{background:#33A853;color:#FFFFFF}.btn--green:hover{background:#23853E;color:#FFFFFF}
+.btn--ink{background:#202124;color:#FFFFFF}.btn--ink:hover{background:#23853E;color:#FFFFFF}
+.btn--white{background:#FFFFFF;color:#202124}.btn--white:hover{background:#CEEAD6;color:#202124}
+.cap{position:absolute;top:-9px;height:16px;background:#FFFFFF;border:2px solid #D2E3FC;border-radius:9999px 9999px 8px 8px;pointer-events:none}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid #202124;border-radius:9999px;font:inherit;font-weight:700;cursor:pointer;transition:background-color 120ms,color 120ms}
+.tile{transition:background-color 120ms,color 120ms,transform 120ms}
+.tile:hover{transform:translateY(-2px)}
+.row{transition:background-color 120ms}
+.row:hover{background:#F8F8F5}
+.navlink{color:#202124;text-decoration:none;font-weight:700}
+.navlink:hover{color:#23853E;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.btn:focus-visible,.navlink:focus-visible,.toggle:focus-visible,.chip:focus-visible,.tile:focus-visible,.row:focus-visible{outline:3px solid #202124;outline-offset:3px}
+.toggle{display:none}
+.stats{border-left:2px solid #202124;padding-left:clamp(24px,3.4cqi,48px)}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.flake{position:absolute;top:-24px;border-radius:9999px;background:#FFFFFF;border:2px solid #D2E3FC;animation-name:fall;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes fall{0%{transform:translate(0,0)}50%{transform:translate(18px,520px)}100%{transform:translate(-6px,1060px)}}
+.in{animation:rise 800ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.float{animation:bob 6s ease-in-out infinite alternate}
+.float:nth-of-type(2n){animation-duration:8s;animation-direction:alternate-reverse}
+@keyframes bob{from{transform:translateY(-8px) rotate(-4deg)}to{transform:translateY(10px) rotate(5deg)}}
+.lights{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:48px 16px;padding-top:40px}
+.light{position:relative;display:flex;align-items:center;gap:16px;min-height:76px;padding:12px 20px;border:2px solid #202124;border-radius:20px;background:#FFFFFF;animation:card 4.8s infinite;animation-delay:var(--d)}
+.light .wire{position:absolute;left:-10px;top:-42px;width:calc(100% + 20px);height:26px;overflow:visible}
+.light .bulb{position:absolute;left:50%;top:-17px;width:18px;height:24px;margin-left:-9px;border:2px solid #202124;border-radius:50% 50% 50% 50% / 40% 40% 60% 60%;background:var(--t);animation:bulb 4.8s infinite;animation-delay:var(--d)}
+.light .bulb::before{content:'';position:absolute;left:2px;top:-10px;width:10px;height:8px;border-radius:2px;background:#202124}
+.light .bulb::after{content:'';position:absolute;left:3px;top:4px;width:4px;height:7px;border-radius:9999px;background:rgba(255,255,255,.7)}
+@keyframes bulb{0%,15%{background:var(--c);box-shadow:0 0 0 5px var(--t),0 0 28px 8px var(--c)}20%,100%{background:var(--t);box-shadow:none}}
+@keyframes card{0%,15%{background:var(--t)}20%,100%{background:#FFFFFF}}
+@keyframes bulbscroll{0%,32%{background:var(--t);box-shadow:none}42%,62%{background:var(--c);box-shadow:0 0 0 5px var(--t),0 0 28px 8px var(--c)}72%,100%{background:var(--t);box-shadow:none}}
+@keyframes cardscroll{0%,32%{background:#FFFFFF}42%,62%{background:var(--t)}72%,100%{background:#FFFFFF}}
+@supports (animation-timeline: view()){@container (max-width: 640px){
+  .light{animation:cardscroll linear both;animation-timeline:view();animation-delay:0s}
+  .light .bulb{animation:bulbscroll linear both;animation-timeline:view();animation-delay:0s}
+}}
+.pinbob{animation:pinbob 1.6s ease-in-out infinite alternate}
+@keyframes pinbob{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.maplink:hover .mapchip{background:#CEEAD6}
+.maplink:focus-visible{outline:3px solid #202124;outline-offset:3px}
+.postcard{transform:rotate(-3deg);transition:transform 200ms}
+.postcard:hover{transform:rotate(0deg) translateY(-4px)}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+.count{--n:var(--to);counter-reset:n var(--n);font-variant-numeric:tabular-nums}
+.count::after{content:counter(n)}
+@keyframes countup{from{--n:0}to{--n:var(--to)}}
+@supports (animation-timeline: view()){
+  .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  .count{animation:countup linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+}
+@container (max-width: 1180px){.navlinks{display:none !important}.toggle{display:inline-grid !important}}
+@container (max-width: 1024px){.stats{border-left:0;padding-left:0;border-top:2px solid #202124;padding-top:8px}.deco-wide{display:none !important}}
+.presents{padding-left:calc(0.42 * clamp(96px, 14cqi, 216px))}
+@container (max-width: 640px){.navcta{display:none !important}.navlogo{gap:8px !important}.navlogo svg{height:32px !important}.navlogo .lw1{font-size:18px !important}.navlogo .lw2{font-size:12px !important}.presents{padding-left:0;margin-bottom:22px;font-size:12px;line-height:16px;letter-spacing:.06em}}
+@container (max-width: 640px){#organizan .reveal > div{flex-direction:column;gap:20px !important}#organizan .reveal > div > span[aria-hidden="true"]{width:64px !important;height:2px !important}footer > div:first-child{gap:32px !important}footer > div:first-child > div{width:100%;max-width:none !important}footer .btn{align-self:stretch !important;justify-content:center}footer > div:first-child > div:last-child > div{display:grid !important;grid-template-columns:1fr 1fr;gap:0 16px !important;width:100%}footer > div:first-child > div:last-child .eyebrow{grid-column:1 / -1;margin-bottom:8px}footer > div:first-child > div:last-child a{display:flex;align-items:center;min-height:44px}}
+@container (max-width: 760px){.navcfs{display:none !important}}
+@container (max-width: 640px){#speakers .head + div{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important}#speakers article > div:last-child{padding:12px !important;gap:4px !important}#speakers article .eyebrow{font-size:12px;line-height:16px}#speakers article h3{font-size:22px !important}#speakers article p{font-size:14px;line-height:20px}}
+@container (max-width: 640px){#tracks .lights{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 12px;padding-top:36px}#tracks .light{flex-direction:column;justify-content:center;gap:8px;min-height:0;padding:14px 10px 12px;border-radius:16px;text-align:center}#tracks .light > span:nth-last-child(2){width:36px !important;height:36px !important}#tracks .light > span:nth-last-child(2) svg{width:18px;height:18px}#tracks .light > span:last-child{font-size:20px !important}}
+@container (max-width: 640px){#ubicacion h2 + div > div{gap:12px !important;padding:12px 0 !important}#ubicacion h2 + div > div > span[aria-hidden="true"]{width:40px !important;height:40px !important}#ubicacion h2 + div > div > div{gap:4px !important}#ubicacion h2 + div .big{font-size:22px !important}#ubicacion h2 + div + div{flex-wrap:nowrap !important;gap:10px !important}#ubicacion h2 + div + div .btn{flex:1 1 auto;justify-content:center;min-height:48px !important;padding:0 14px !important;font-size:16px !important;white-space:nowrap}#ubicacion .maplink{min-height:260px !important}}
+@container (max-width: 640px){#inicio .btn--green{min-height:50px !important;padding:0 20px 0 24px !important;font-size:17px !important}#inicio .btn--green svg{width:18px;height:18px}}
+@container (max-width: 640px){#agenda [role="list"]{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:0 12px !important}#agenda [role="listitem"]{flex-direction:column;align-items:flex-start !important;gap:4px !important}#agenda [role="listitem"] .big{font-size:48px !important;line-height:1}#agenda [role="listitem"] > span:last-child{font-size:13px !important;line-height:17px !important}#agenda [style*="grid-template-columns"] > .eyebrow:first-child,#agenda [style*="grid-template-columns"] > .big:first-child{padding:14px 10px !important}#agenda [style*="grid-template-columns"] > .big:first-child{font-size:20px !important;white-space:nowrap}#agenda [style*="grid-template-columns"] > span + span{padding:14px 12px !important}#agenda [style*="background: #FAD2CF"]{gap:12px !important;padding:14px 10px !important}#agenda [style*="background: #FAD2CF"] .big{width:50px !important;font-size:20px !important;white-space:nowrap}#agenda [style*="background: #FAD2CF"] .big + span{font-size:16px !important}}
+@container (max-width: 640px){footer{padding-top:40px !important;padding-bottom:24px !important;text-align:center}footer > div:first-child{padding-bottom:28px !important}footer > div:first-child > div:first-child{align-items:center}footer > div:first-child > div:first-child > span{justify-content:center}footer > div:first-child > div:first-child > span svg{height:52px !important}footer > div:first-child > div:last-child > div{justify-items:center}footer > div:first-child > div:last-child a{justify-content:center}footer > p{font-size:13px !important;line-height:18px !important}}
+@container (max-width: 640px){#faq h2 + div{border-radius:20px !important;box-shadow:4px 4px 0 #202124 !important}#faq h2{flex-basis:auto !important}#faq .row{gap:12px !important;padding:14px 16px !important;font-size:17px !important;line-height:24px !important}#faq .row > span:last-child{width:32px !important;height:32px !important;font-size:20px !important}#faq [data-if^="faqs."] p{padding:0 16px 16px !important;font-size:16px !important;line-height:24px !important}}
+@container (max-width: 640px){#inicio h1{font-size:72px !important}footer{padding-top:32px !important;padding-bottom:20px !important}footer > div:first-child{gap:24px !important;padding-bottom:20px !important}footer > div:first-child > div:first-child{gap:16px !important}footer > div:first-child > div:first-child > span{gap:12px !important}footer > div:first-child > div:first-child > span svg{height:40px !important}footer > div:first-child > div:first-child > span > span > span:first-child{font-size:24px !important}footer > div:first-child > div:first-child > span > span > span:last-child{font-size:15px !important}footer .btn{min-height:46px !important;font-size:16px !important}footer > div:first-child > div:last-child a{min-height:40px}footer > p{padding-top:16px !important;font-size:12px !important;line-height:17px !important}}
+@container (max-width: 640px){#inicio .stats .big[style*="clamp(80px"]{font-size:56px !important}}
+@container (max-width: 640px){#pasa-la-voz > div{gap:24px !important}#pasa-la-voz .lead + div{flex-wrap:nowrap !important;gap:8px !important;padding-top:4px !important}#pasa-la-voz .lead + div .btn{flex:1 1 auto;justify-content:center;gap:6px !important;min-height:44px !important;padding:0 12px 0 5px !important;font-size:14px !important;white-space:nowrap}#pasa-la-voz .lead + div .btn > span[aria-hidden="true"]{width:30px !important;height:30px !important}#pasa-la-voz .postcard{border-radius:20px !important}#pasa-la-voz .postcard > div{padding:20px 18px 14px !important}#pasa-la-voz .postcard figcaption{padding:16px 18px 18px !important;gap:10px !important}#pasa-la-voz .postcard figcaption p{font-size:16px !important;line-height:23px !important}#pasa-la-voz .postcard{width:min(100%, 320px) !important}}
+@media (prefers-reduced-motion: reduce){.btn,.btn:hover,.btn:active,.tile,.tile:hover{transition:none;transform:none}.flake{animation:none;display:none}.in,.reveal,.float,.count,.light,.pinbob{animation:none}.light .bulb{animation:none;background:var(--c)}.postcard,.postcard:hover{transition:none;transform:none}}
+</style>
+</helmet>
+<div class="page">
+
+  <!-- 01 Navbar (sticky) -->
+  <nav aria-label="Principal" style="position: sticky; top: 0; z-index: 20; background: #F8F8F5; border-bottom: 2px solid #202124">
+    <div class="wrap" style="min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+      <div style="display: flex; align-items: center; gap: 40px">
+        <a class="navlogo" href="#inicio" aria-label="DevFest Open Lima 2026, inicio" style="display: flex; align-items: center; gap: 12px; color: #202124; text-decoration: none"><svg aria-hidden="true" viewBox="-6 0 140 80" style="display: block; height: 44px; width: auto; flex: none"><path d="M16 40 L42 20" stroke="#202124" stroke-width="23" stroke-linecap="round"></path><path d="M16 40 L42 20" stroke="#FFF4D6" stroke-width="17" stroke-linecap="round"></path><path d="M16 40 L42 60" stroke="#202124" stroke-width="23" stroke-linecap="round"></path><path d="M16 40 L42 60" stroke="#33A853" stroke-width="17" stroke-linecap="round"></path><path d="M82 60 L108 40" stroke="#202124" stroke-width="23" stroke-linecap="round"></path><path d="M82 60 L108 40" stroke="#FFF4D6" stroke-width="17" stroke-linecap="round"></path><path d="M82 20 L108 40" stroke="#202124" stroke-width="23" stroke-linecap="round"></path><path d="M82 20 L108 40" stroke="#33A853" stroke-width="17" stroke-linecap="round"></path><g transform="translate(17 40) rotate(-8) scale(0.78)"><g fill="#EA4335" stroke="#202124" stroke-width="3" stroke-linejoin="round"><path d="M-2 3 L-13 21 L-6 19 L-3 25 L3 5 Z"></path><path d="M2 3 L11 22 L4 20 L2 26 L-3 5 Z"></path><path d="M0 0 C-6 -15 -25 -17 -23 -2 C-22 9 -8 7 0 0 Z"></path><path d="M0 0 C6 -15 25 -17 23 -2 C22 9 8 7 0 0 Z"></path><rect x="-6" y="-6" width="12" height="11" rx="4"></rect></g><path d="M-14 -6 Q-10 -9 -6 -6 M14 -6 Q10 -9 6 -6" fill="none" stroke="#202124" stroke-width="1.6" stroke-linecap="round" opacity="0.4"></path></g><g transform="translate(107 40) rotate(8) scale(0.78)"><g fill="#EA4335" stroke="#202124" stroke-width="3" stroke-linejoin="round"><path d="M-2 3 L-13 21 L-6 19 L-3 25 L3 5 Z"></path><path d="M2 3 L11 22 L4 20 L2 26 L-3 5 Z"></path><path d="M0 0 C-6 -15 -25 -17 -23 -2 C-22 9 -8 7 0 0 Z"></path><path d="M0 0 C6 -15 25 -17 23 -2 C22 9 8 7 0 0 Z"></path><rect x="-6" y="-6" width="12" height="11" rx="4"></rect></g><path d="M-14 -6 Q-10 -9 -6 -6 M14 -6 Q10 -9 6 -6" fill="none" stroke="#202124" stroke-width="1.6" stroke-linecap="round" opacity="0.4"></path></g></svg><span style="display: flex; flex-direction: column; gap: 2px; font-family: Inter, system-ui, sans-serif; line-height: 1"><span class="lw1" style="font-weight: 600; font-size: 22px; letter-spacing: -0.01em">DevFest</span><span class="lw2" style="font-weight: 500; font-size: 15px; color: #4A4D52">Open Lima 2026</span></span></a>
+        <div class="navlinks" style="display: flex; gap: 28px; align-items: center">
+          <a class="navlink" href="#tracks">Tracks</a>
+          <a class="navlink" href="#agenda">Agenda</a>
+          <a class="navlink" href="#speakers">Speakers</a>
+          <a class="navlink" href="#ubicacion">Ubicación</a>
+          <a class="navlink" href="#faq">FAQ</a>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 16px">
+        <sc-if value="{{ showCfs }}"><a class="btn btn--white navcfs" href="https://docs.google.com/forms/d/e/1FAIpQLSdUgUGbNAy8PHbCkR8_W6AC1Y_Gy0rLv9VDjLacQBPOdm9ZkA/viewform" target="_blank" rel="noopener" style="min-height: 44px; padding: 0 18px; font-size: 15px">Call for Speakers</a></sc-if>
+        <a class="btn btn--green navcta" href="https://gdg.community.dev/e/m87s7r/" style="min-height: 44px; padding: 0 20px 0 22px; gap: 8px; font-size: 16px">Regístrate gratis<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        <button class="toggle" type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuExpanded }}" aria-label="{{ menuLabel }}" style="place-items: center; width: 48px; height: 48px; padding: 0; background: #FFFFFF; color: #202124; border: 2px solid #202124; border-radius: 9999px; cursor: pointer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div class="wrap" style="position: absolute; top: 100%; left: 0; right: 0; box-sizing: border-box; height: calc(100dvh - 74px); overflow-y: auto; display: flex; flex-direction: column; padding-top: 8px; padding-bottom: 24px; background: #F8F8F5; border-bottom: 2px solid #202124">
+        <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="5">
+          <a class="navlink" href="{{ n.href }}" onClick="{{ closeMenu }}" style="display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid rgba(32,33,36,0.15); font-family: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif; font-weight: 900; font-size: 32px; text-transform: uppercase">{{ n.label }}</a>
+        </sc-for>
+        <a class="btn btn--green" href="https://gdg.community.dev/e/m87s7r/" style="align-self: flex-start; margin-top: 16px; min-height: 52px; padding: 0 22px 0 26px; gap: 8px; font-size: 18px">Regístrate gratis<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        <sc-if value="{{ showCfs }}"><a class="btn btn--white" href="https://docs.google.com/forms/d/e/1FAIpQLSdUgUGbNAy8PHbCkR8_W6AC1Y_Gy0rLv9VDjLacQBPOdm9ZkA/viewform" target="_blank" rel="noopener" style="align-self: flex-start; margin-top: 12px; min-height: 48px; padding: 0 22px; font-size: 16px">Call for Speakers</a></sc-if>
+      </div>
+    </sc-if>
+  </nav>
+
+  <!-- 02 Hero -->
+  <header id="inicio" style="position: relative; overflow: hidden; border-bottom: 2px solid #202124">
+    <!-- soft green shapes, as in the flyer -->
+    <div aria-hidden="true" style="position: absolute; left: -120px; top: -120px; width: 320px; height: 320px; border-radius: 9999px; background: #CEEAD6"></div>
+    <div aria-hidden="true" class="deco-wide float" style="position: absolute; right: -90px; top: 38%; width: 220px; height: 220px; border-radius: 9999px; background: #CEEAD6"></div>
+
+    <!-- falling snow -->
+    <div class="snow" aria-hidden="true">
+      <sc-for list="{{ flakes }}" as="f" hint-placeholder-count="0">
+        <span class="flake" style="left: {{ f.left }}; width: {{ f.size }}; height: {{ f.size }}; animation-duration: {{ f.dur }}; animation-delay: {{ f.delay }}"></span>
+      </sc-for>
+    </div>
+
+    <!-- floating symbols, kept to the margins -->
+    <svg aria-hidden="true" class="deco-wide float" width="44" height="44" viewBox="0 0 48 48" style="position: absolute; left: 47%; top: 48px"><path d="M24 5l5.6 12.2 13.3 1.4-10 9 2.9 13.1L24 34l-11.8 6.7 2.9-13.1-10-9 13.3-1.4z" fill="#FFF4D6" stroke="#202124" stroke-width="2.5" stroke-linejoin="round"></path></svg>
+    <svg aria-hidden="true" class="deco-wide float" width="48" height="48" viewBox="0 0 48 48" style="position: absolute; left: 55%; top: 300px"><g stroke="#D2E3FC" stroke-width="4" stroke-linecap="round" fill="none"><path d="M24 6v36M8.4 15l31.2 18M8.4 33l31.2-18M19 9l5 5 5-5M19 39l5-5 5 5"></path></g></svg>
+    <svg aria-hidden="true" class="deco-wide float" width="40" height="40" viewBox="0 0 48 48" style="position: absolute; right: 30%; top: 56px"><path d="M24 6v36M6 24h36M11 11l26 26M37 11 11 37" stroke="#202124" stroke-width="2.5" stroke-linecap="round"></path></svg>
+    <svg aria-hidden="true" class="deco-wide float" width="56" height="48" viewBox="0 0 48 48" style="position: absolute; right: 3%; top: 120px"><path d="M18 8c-5 0-6 3-6 7v4c0 3-2 5-5 5 3 0 5 2 5 5v4c0 4 1 7 6 7M30 8c5 0 6 3 6 7v4c0 3 2 5 5 5-3 0-5 2-5 5v4c0 4-1 7-6 7" fill="none" stroke="#33A853" stroke-width="4" stroke-linecap="round"></path></svg>
+    <svg aria-hidden="true" class="deco-wide float" width="48" height="32" viewBox="0 0 48 32" style="position: absolute; left: 50%; top: 560px"><g fill="#33A853"><circle cx="8" cy="8" r="4"></circle><circle cx="24" cy="8" r="4"></circle><circle cx="40" cy="8" r="4"></circle><circle cx="8" cy="24" r="4"></circle><circle cx="24" cy="24" r="4"></circle><circle cx="40" cy="24" r="4"></circle></g></svg>
+
+    <div class="wrap" style="position: relative; padding-top: clamp(40px, 4.4cqi, 64px)">
+      <div style="display: flex; flex-wrap: wrap; gap: 48px clamp(32px, 4.4cqi, 64px); align-items: stretch">
+        <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: clamp(24px, 2.8cqi, 36px)">
+          <p class="eyebrow presents">GDG Open Lima &amp; GDG Cloud Lima presentan</p>
+          <h1 class="display" style="font-size: clamp(96px, 14cqi, 216px); line-height: 0.84">
+            <span class="in" style="position: relative; display: block"><svg aria-hidden="true" viewBox="0 0 68 56" style="position: absolute; left: -0.12em; top: -0.34em; width: 0.5em; transform: rotate(-18deg)"><path d="M10 42 Q18 10 44 6 Q58 5 60 20 Q50 15 45 21 Q37 31 40 42 Z" fill="#EA4335" stroke="#202124" stroke-width="3" stroke-linejoin="round"></path><path d="M24 30 Q30 18 42 13" fill="none" stroke="#202124" stroke-width="2" stroke-linecap="round" opacity="0.35"></path><rect x="4" y="38" width="44" height="13" rx="6.5" fill="#FFFFFF" stroke="#202124" stroke-width="3"></rect><circle cx="58" cy="23" r="6.5" fill="#FFFFFF" stroke="#202124" stroke-width="3"></circle></svg>DevFest</span>
+            <span class="in" style="display: block; color: #33A853; animation-delay: 120ms">Open Lima</span>
+            <span class="in" style="display: block; animation-delay: 240ms">2026.</span>
+          </h1>
+          <p class="in" style="animation-delay: 360ms; margin: 0; max-width: 34ch; font-size: clamp(18px, 1.6cqi, 22px); line-height: 1.45; font-weight: 600">Crea, protege y escala: desarrolladores y creadores en la era de los agentes.</p>
+          <div class="in" style="animation-delay: 480ms; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 32px; padding-top: 8px">
+            <a class="btn btn--green" href="https://gdg.community.dev/e/m87s7r/" style="min-height: 58px; padding: 0 26px 0 30px; gap: 10px; font-size: 20px">Regístrate gratis<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+            <a class="navlink" href="#agenda" style="font-size: 18px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px">Ver la agenda</a>
+          </div>
+        </div>
+
+        <div class="stats in" style="animation-delay: 250ms; position: relative; flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; background: rgba(248,248,245,0.85)">
+          <div style="display: flex; flex-direction: column; gap: 6px; padding: 16px 0 24px; border-bottom: 2px solid #202124">
+            <p class="eyebrow">{{ countdownLabel }}</p>
+            <span class="big" style="font-size: clamp(80px, 8cqi, 128px); color: #33A853">{{ days }} días</span>
+            <span style="font-weight: 700; font-size: 20px; line-height: 28px; font-variant-numeric: tabular-nums">{{ clock }}</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; padding: 24px 0; border-bottom: 2px solid #202124">
+            <p class="eyebrow">Ya se registraron</p>
+            <span class="big" style="font-size: clamp(80px, 8cqi, 128px); font-variant-numeric: tabular-nums">+{{ regs }}</span>
+          </div>
+          <div style="display: flex; align-items: flex-start; gap: 20px; padding-top: 24px">
+            <div aria-hidden="true" style="flex: none; width: 76px; overflow: hidden; border: 2px solid #202124; border-radius: 14px; background: #FFFFFF; text-align: center; box-shadow: 3px 3px 0 #202124">
+              <div style="padding: 4px 0; background: #23853E; color: #FFFFFF; border-bottom: 2px solid #202124; font-weight: 800; font-size: 13px; letter-spacing: 0.1em">DIC</div>
+              <div class="big" style="padding: 6px 0 4px; font-size: 48px; line-height: 1">19</div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+              <span style="font-family: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif; font-weight: 900; font-size: 30px; line-height: 1; text-transform: uppercase">Sábado · 9:00 a 18:00</span>
+              <span style="display: flex; align-items: flex-start; gap: 6px; font-weight: 700; font-size: 17px; line-height: 24px">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#33A853" stroke="#202124" stroke-width="1.5" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"></path></svg>
+                <span>Casa de la Juventud y la Cultura<br><span style="font-weight: 500; color: #4A4D52">Av. Argentina 2430, Callao</span></span>
+              </span>
+              <a class="navlink" href="#ubicacion" style="align-self: flex-start; font-size: 15px; color: #23853E; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px">Cómo llegar ↓</a>
+            </div>
+          </div>
+          <!-- soft floating symbols to fill the column on desktop -->
+          <div class="deco-wide" aria-hidden="true" style="position: relative; flex: 1; min-height: 220px">
+            <svg class="float" width="52" height="52" viewBox="0 0 48 48" style="position: absolute; left: 6%; top: 36px"><g stroke="#D2E3FC" stroke-width="4" stroke-linecap="round" fill="none"><path d="M24 6v36M8.4 15l31.2 18M8.4 33l31.2-18M19 9l5 5 5-5M19 39l5-5 5 5"></path></g></svg>
+            <svg class="float" width="40" height="40" viewBox="0 0 48 48" style="position: absolute; left: 44%; top: 96px"><path d="M24 5l5.6 12.2 13.3 1.4-10 9 2.9 13.1L24 34l-11.8 6.7 2.9-13.1-10-9 13.3-1.4z" fill="#FFF4D6" stroke="#202124" stroke-width="2" stroke-linejoin="round"></path></svg>
+            <svg class="float" width="48" height="40" viewBox="0 0 48 40" style="position: absolute; right: 8%; top: 20px"><path d="M14 6 6 34M30 6 22 34M46 6 38 34" stroke="#CEEAD6" stroke-width="5" stroke-linecap="round"></path></svg>
+            <svg class="float" width="36" height="36" viewBox="0 0 48 48" style="position: absolute; right: 22%; top: 150px"><path d="M24 8v32M8 24h32" stroke="#33A853" stroke-width="4" stroke-linecap="round"></path></svg>
+            <svg class="float" width="44" height="30" viewBox="0 0 48 32" style="position: absolute; left: 18%; top: 168px"><g fill="#CEEAD6"><circle cx="8" cy="8" r="4"></circle><circle cx="24" cy="8" r="4"></circle><circle cx="40" cy="8" r="4"></circle><circle cx="8" cy="24" r="4"></circle><circle cx="24" cy="24" r="4"></circle><circle cx="40" cy="24" r="4"></circle></g></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lima: Plaza de Armas with the Cathedral, the Archbishop's Palace balconies and palms, in the flyer's cream tones -->
+    <div class="in" style="animation-delay: 300ms; position: relative; margin-top: clamp(32px, 4cqi, 56px); height: clamp(240px, 28cqi, 420px)">
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="La Catedral de Lima nevada, con los balcones limeños del Palacio Arzobispal, faroles y palmeras" style="position: absolute; inset: 0; width: 100%; height: 100%"><g fill="#D2E3FC" stroke="#202124" stroke-width="2"><path d="M300 110 a20 20 0 0 1 34 -16 a28 28 0 0 1 50 8 a18 18 0 0 1 16 24 H300 a13 13 0 0 1 0 -16 Z"></path><path d="M1060 90 a18 18 0 0 1 30 -14 a24 24 0 0 1 44 6 a16 16 0 0 1 14 22 H1060 a12 12 0 0 1 0 -14 Z"></path></g><path d="M0 300 Q360 230 720 262 T1440 240 V400 H0 Z" fill="#CEEAD6"></path><g stroke="#202124" stroke-width="2" stroke-linejoin="round"><rect x="200" y="236" width="240" height="134" fill="#FFF4D6"></rect><rect x="192" y="226" width="256" height="12" fill="#EFE4C8"></rect><path d="M222 258 h82 l-6 -10 h-70 Z" fill="#23853E"></path><rect x="226" y="258" width="74" height="42" fill="#23853E"></rect><path d="M230 300 h66 l-8 10 h-50 Z" fill="#23853E"></path><path d="M236 264 V294 M246 264 V294 M256 264 V294 M266 264 V294 M276 264 V294 M286 264 V294 M230 279 H296" fill="none" stroke="#CEEAD6" stroke-width="1.5"></path><path d="M336 258 h82 l-6 -10 h-70 Z" fill="#23853E"></path><rect x="340" y="258" width="74" height="42" fill="#23853E"></rect><path d="M344 300 h66 l-8 10 h-50 Z" fill="#23853E"></path><path d="M350 264 V294 M360 264 V294 M370 264 V294 M380 264 V294 M390 264 V294 M400 264 V294 M344 279 H410" fill="none" stroke="#CEEAD6" stroke-width="1.5"></path><path d="M232 370 v-27 a13 13 0 0 1 26 0 v27 Z" fill="#4A4D52"></path><path d="M282 370 v-27 a13 13 0 0 1 26 0 v27 Z" fill="#4A4D52"></path><path d="M332 370 v-27 a13 13 0 0 1 26 0 v27 Z" fill="#4A4D52"></path><path d="M382 370 v-27 a13 13 0 0 1 26 0 v27 Z" fill="#4A4D52"></path><rect x="1000" y="246" width="240" height="124" fill="#FFF4D6"></rect><rect x="992" y="236" width="256" height="12" fill="#EFE4C8"></rect><path d="M1026 268 h188 l-6 -10 h-176 Z" fill="#23853E"></path><rect x="1030" y="268" width="180" height="40" fill="#23853E"></rect><path d="M1034 308 h172 l-8 10 h-156 Z" fill="#23853E"></path><path d="M1040 274 V302 M1050 274 V302 M1060 274 V302 M1070 274 V302 M1080 274 V302 M1090 274 V302 M1100 274 V302 M1110 274 V302 M1120 274 V302 M1130 274 V302 M1140 274 V302 M1150 274 V302 M1160 274 V302 M1170 274 V302 M1180 274 V302 M1190 274 V302 M1200 274 V302 M1034 288 H1206" fill="none" stroke="#CEEAD6" stroke-width="1.5"></path><path d="M1032 370 v-27 a13 13 0 0 1 26 0 v27 Z" fill="#4A4D52"></path><path d="M1082 370 v-27 a13 13 0 0 1 26 0 v27 Z" fill="#4A4D52"></path><path d="M1132 370 v-27 a13 13 0 0 1 26 0 v27 Z" fill="#4A4D52"></path><path d="M1182 370 v-27 a13 13 0 0 1 26 0 v27 Z" fill="#4A4D52"></path><rect x="440" y="250" width="80" height="120" fill="#EFE4C8"></rect><path d="M440 250 V242 H468 Q480 222 492 242 H520 V250 Z" fill="#EFE4C8"></path><rect x="460" y="296" width="40" height="74" fill="#FFF4D6"></rect><path d="M467 370 v-41 a13 13 0 0 1 26 0 v41 Z" fill="#4A4D52"></path><circle cx="480" cy="270" r="9" fill="#4A4D52"></circle><rect x="920" y="250" width="80" height="120" fill="#EFE4C8"></rect><path d="M920 250 V242 H948 Q960 222 972 242 H1000 V250 Z" fill="#EFE4C8"></path><rect x="940" y="296" width="40" height="74" fill="#FFF4D6"></rect><path d="M947 370 v-41 a13 13 0 0 1 26 0 v41 Z" fill="#4A4D52"></path><circle cx="960" cy="270" r="9" fill="#4A4D52"></circle><rect x="520" y="170" width="100" height="200" fill="#FFF4D6"></rect><rect x="526" y="170" width="10" height="200" fill="#EFE4C8"></rect><rect x="604" y="170" width="10" height="200" fill="#EFE4C8"></rect><path d="M560 254 v-24 a10 10 0 0 1 20 0 v24 Z" fill="#4A4D52"></path><path d="M560 330 v-24 a10 10 0 0 1 20 0 v24 Z" fill="#4A4D52"></path><rect x="512" y="160" width="116" height="10" fill="#EFE4C8"></rect><rect x="528" y="104" width="84" height="56" fill="#FFF4D6"></rect><path d="M538 152 v-28 a12 12 0 0 1 24 0 v28 Z" fill="#4A4D52"></path><path d="M578 152 v-28 a12 12 0 0 1 24 0 v28 Z" fill="#4A4D52"></path><path d="M544 134 q0 -10 6 -10 q6 0 6 10 h2 v3 h-16 v-3 Z" fill="#EFE4C8"></path><path d="M584 134 q0 -10 6 -10 q6 0 6 10 h2 v3 h-16 v-3 Z" fill="#EFE4C8"></path><rect x="522" y="96" width="96" height="8" fill="#EFE4C8"></rect><rect x="528" y="84" width="84" height="12" fill="#FFF4D6"></rect><path d="M536 87 V93 M544 87 V93 M552 87 V93 M560 87 V93 M568 87 V93 M576 87 V93 M584 87 V93 M592 87 V93 M600 87 V93 " fill="none" stroke-width="1.5"></path><path d="M526 84 v-10 h8 v10 Z M606 84 v-10 h8 v10 Z" fill="#EFE4C8"></path><circle cx="530" cy="70" r="5" fill="#EFE4C8"></circle><circle cx="610" cy="70" r="5" fill="#EFE4C8"></circle><rect x="546" y="60" width="48" height="24" fill="#FFF4D6"></rect><path d="M564 82 v-12 a6 6 0 0 1 12 0 v12 Z" fill="#4A4D52"></path><path d="M542 60 C544 30 596 30 598 60 Z" fill="#4A4D52"></path><rect x="566" y="24" width="8" height="14" fill="#EFE4C8"></rect><path d="M570 24 V8 M563 14 H577" fill="none" stroke-width="2.5" stroke-linecap="round"></path><rect x="820" y="170" width="100" height="200" fill="#FFF4D6"></rect><rect x="826" y="170" width="10" height="200" fill="#EFE4C8"></rect><rect x="904" y="170" width="10" height="200" fill="#EFE4C8"></rect><path d="M860 254 v-24 a10 10 0 0 1 20 0 v24 Z" fill="#4A4D52"></path><path d="M860 330 v-24 a10 10 0 0 1 20 0 v24 Z" fill="#4A4D52"></path><rect x="812" y="160" width="116" height="10" fill="#EFE4C8"></rect><rect x="828" y="104" width="84" height="56" fill="#FFF4D6"></rect><path d="M838 152 v-28 a12 12 0 0 1 24 0 v28 Z" fill="#4A4D52"></path><path d="M878 152 v-28 a12 12 0 0 1 24 0 v28 Z" fill="#4A4D52"></path><path d="M844 134 q0 -10 6 -10 q6 0 6 10 h2 v3 h-16 v-3 Z" fill="#EFE4C8"></path><path d="M884 134 q0 -10 6 -10 q6 0 6 10 h2 v3 h-16 v-3 Z" fill="#EFE4C8"></path><rect x="822" y="96" width="96" height="8" fill="#EFE4C8"></rect><rect x="828" y="84" width="84" height="12" fill="#FFF4D6"></rect><path d="M836 87 V93 M844 87 V93 M852 87 V93 M860 87 V93 M868 87 V93 M876 87 V93 M884 87 V93 M892 87 V93 M900 87 V93 " fill="none" stroke-width="1.5"></path><path d="M826 84 v-10 h8 v10 Z M906 84 v-10 h8 v10 Z" fill="#EFE4C8"></path><circle cx="830" cy="70" r="5" fill="#EFE4C8"></circle><circle cx="910" cy="70" r="5" fill="#EFE4C8"></circle><rect x="846" y="60" width="48" height="24" fill="#FFF4D6"></rect><path d="M864 82 v-12 a6 6 0 0 1 12 0 v12 Z" fill="#4A4D52"></path><path d="M842 60 C844 30 896 30 898 60 Z" fill="#4A4D52"></path><rect x="866" y="24" width="8" height="14" fill="#EFE4C8"></rect><path d="M870 24 V8 M863 14 H877" fill="none" stroke-width="2.5" stroke-linecap="round"></path><rect x="620" y="170" width="200" height="200" fill="#FFF4D6"></rect><path d="M620 170 V156 H660 Q668 134 690 130 V118 H750 V130 Q772 134 780 156 H820 V170 Z" fill="#FFF4D6"></path><ellipse cx="720" cy="146" rx="10" ry="12" fill="#4A4D52"></ellipse><rect x="702" y="98" width="36" height="20" fill="#FFF4D6"></rect><path d="M712 118 v-10 a8 8 0 0 1 16 0 v10 Z" fill="#4A4D52"></path><path d="M714 115 q0 -8 6 -8 q6 0 6 8 h2 v2 h-16 v-2 Z" fill="#EFE4C8"></path><path d="M696 98 L720 80 L744 98 Z" fill="#EFE4C8"></path><circle cx="720" cy="76" r="4.5" fill="#EFE4C8"></circle><path d="M720 71 V54 M713 60 H727" fill="none" stroke-width="2.5" stroke-linecap="round"></path><rect x="636" y="144" width="10" height="12" fill="#EFE4C8"></rect><circle cx="641" cy="138" r="5.5" fill="#EFE4C8"></circle><rect x="794" y="144" width="10" height="12" fill="#EFE4C8"></rect><circle cx="799" cy="138" r="5.5" fill="#EFE4C8"></circle><path d="M672 150 q-4 -10 6 -14 M768 150 q4 -10 -6 -14" fill="none" stroke-width="2" stroke-linecap="round"></path><path d="M701 95 L720 82 L739 95 Q730 91 720 93 Q710 91 701 95 Z" fill="#FFFFFF" stroke="#D2E3FC"></path><path d="M635 140 a6 6 0 0 1 12 0 q-6 -2 -12 0 Z M793 140 a6 6 0 0 1 12 0 q-6 -2 -12 0 Z" fill="#FFFFFF" stroke="#D2E3FC"></path><rect x="612" y="166" width="216" height="8" fill="#EFE4C8"></rect><rect x="654" y="190" width="132" height="180" fill="#EFE4C8"></rect><rect x="674" y="196" width="8" height="42" fill="#FFF4D6"></rect><rect x="758" y="196" width="8" height="42" fill="#FFF4D6"></rect><path d="M708 232 v-18 a12 12 0 0 1 24 0 v18 Z" fill="#4A4D52"></path><rect x="650" y="238" width="140" height="8" fill="#FFF4D6"></rect><rect x="662" y="246" width="10" height="124" fill="#FFF4D6"></rect><rect x="768" y="246" width="10" height="124" fill="#FFF4D6"></rect><path d="M688 370 V302 A32 32 0 0 1 752 302 V370 Z" fill="#FFF4D6"></path><path d="M700 370 V302 A20 20 0 0 1 740 302 V370 Z" fill="#4A4D52"></path><path d="M720 284 V370" fill="none" stroke="#EFE4C8" stroke-width="2"></path></g><g fill="#FFFFFF" stroke="#D2E3FC" stroke-width="2" stroke-linejoin="round"><path d="M194 226 h252 q-63 -7 -126 -3 q-63 -4 -126 3 Z"></path><path d="M228 248 h70 q-17.5 -7 -35 -3 q-17.5 -4 -35 3 Z"></path><path d="M342 248 h70 q-17.5 -7 -35 -3 q-17.5 -4 -35 3 Z"></path><path d="M994 236 h252 q-63 -7 -126 -3 q-63 -4 -126 3 Z"></path><path d="M1032 258 h176 q-44 -7 -88 -3 q-44 -4 -88 3 Z"></path><path d="M442 242 h24 q-6 -7 -12 -3 q-6 -4 -12 3 Z"></path><path d="M494 242 h24 q-6 -7 -12 -3 q-6 -4 -12 3 Z"></path><path d="M922 242 h24 q-6 -7 -12 -3 q-6 -4 -12 3 Z"></path><path d="M974 242 h24 q-6 -7 -12 -3 q-6 -4 -12 3 Z"></path><path d="M514 160 h112 q-28 -7 -56 -3 q-28 -4 -56 3 Z"></path><path d="M524 96 h92 q-23 -7 -46 -3 q-23 -4 -46 3 Z"></path><path d="M550 46 Q570 30 590 46 Q580 42 570 45 Q560 42 550 46 Z"></path><path d="M814 160 h112 q-28 -7 -56 -3 q-28 -4 -56 3 Z"></path><path d="M824 96 h92 q-23 -7 -46 -3 q-23 -4 -46 3 Z"></path><path d="M850 46 Q870 30 890 46 Q880 42 870 45 Q860 42 850 46 Z"></path><path d="M614 166 h212 q-53 -7 -106 -3 q-53 -4 -106 3 Z"></path></g><rect x="170" y="300" width="4" height="70" fill="#202124"></rect><path d="M163 288 h18 l-9 -8 Z" fill="#202124"></path><rect x="165" y="288" width="14" height="14" fill="#FFF4D6" stroke="#202124" stroke-width="2"></rect><rect x="1266" y="300" width="4" height="70" fill="#202124"></rect><path d="M1259 288 h18 l-9 -8 Z" fill="#202124"></path><rect x="1261" y="288" width="14" height="14" fill="#FFF4D6" stroke="#202124" stroke-width="2"></rect><path d="M116 372 Q124 289 110 206" fill="none" stroke="#202124" stroke-width="10" stroke-linecap="round"></path><path d="M116 372 Q124 289 110 206" fill="none" stroke="#EFE4C8" stroke-width="5" stroke-linecap="round"></path><g fill="#33A853" stroke="#202124" stroke-width="2.5" stroke-linejoin="round"><path d="M110 206 q-38 -26 -76 0 q38 -10 76 4 Z"></path><path d="M110 206 q38 -30 78 -6 q-40 -6 -78 10 Z"></path><path d="M110 206 q-18 -40 -48 -46 q34 22 46 50 Z"></path><path d="M110 206 q26 -42 58 -46 q-34 22 -56 50 Z"></path></g><path d="M1330 372 Q1338 284 1324 196" fill="none" stroke="#202124" stroke-width="10" stroke-linecap="round"></path><path d="M1330 372 Q1338 284 1324 196" fill="none" stroke="#EFE4C8" stroke-width="5" stroke-linecap="round"></path><g fill="#33A853" stroke="#202124" stroke-width="2.5" stroke-linejoin="round"><path d="M1324 196 q-38 -26 -76 0 q38 -10 76 4 Z"></path><path d="M1324 196 q38 -30 78 -6 q-40 -6 -78 10 Z"></path><path d="M1324 196 q-18 -40 -48 -46 q34 22 46 50 Z"></path><path d="M1324 196 q26 -42 58 -46 q-34 22 -56 50 Z"></path></g><path d="M1196 372 Q1204 311 1190 250" fill="none" stroke="#202124" stroke-width="10" stroke-linecap="round"></path><path d="M1196 372 Q1204 311 1190 250" fill="none" stroke="#EFE4C8" stroke-width="5" stroke-linecap="round"></path><g fill="#33A853" stroke="#202124" stroke-width="2.5" stroke-linejoin="round"><path d="M1190 250 q-38 -26 -76 0 q38 -10 76 4 Z"></path><path d="M1190 250 q38 -30 78 -6 q-40 -6 -78 10 Z"></path><path d="M1190 250 q-18 -40 -48 -46 q34 22 46 50 Z"></path><path d="M1190 250 q26 -42 58 -46 q-34 22 -56 50 Z"></path></g><path d="M0 372 Q420 336 720 360 T1440 350 V400 H0 Z" fill="#33A853" stroke="#202124" stroke-width="2.5" stroke-linejoin="round"></path></svg>
+    </div>
+  </header>
+
+  <!-- 03 Call for Speakers (temporal) -->
+  <sc-if value="{{ showCfs }}" hint-placeholder-val="{{ true }}">
+    <section aria-labelledby="cfs-title" class="wrap" style="padding-top: clamp(40px, 4.4cqi, 64px); padding-bottom: clamp(40px, 4.4cqi, 64px); border-bottom: 2px solid #202124">
+      <div class="reveal" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 48px; padding: clamp(24px, 3cqi, 40px); background: #FFFFFF; border: 2px solid #202124; border-radius: 24px">
+        <div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+          <p class="eyebrow" style="color: #23853E">Call for Speakers · hasta el domingo 6 de diciembre</p>
+          <h2 id="cfs-title" class="display" style="font-size: clamp(44px, 4.6cqi, 72px)">¿Tienes una charla? <span style="color: #33A853">Postúlala.</span></h2>
+          <p class="lead">Buscamos speakers para los seis tracks del DevFest Open Lima 2026.</p>
+        </div>
+        <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <p class="eyebrow">Cierra en</p>
+            <span class="big" style="font-size: 48px; font-variant-numeric: tabular-nums">{{ cfsLeft }}</span>
+          </div>
+          <a class="btn btn--green" href="https://docs.google.com/forms/d/e/1FAIpQLSdUgUGbNAy8PHbCkR8_W6AC1Y_Gy0rLv9VDjLacQBPOdm9ZkA/viewform" style="align-self: flex-start; min-height: 52px; padding: 0 28px; font-size: 18px">Postula tu charla</a>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <!-- 04 Tracks (a string of Christmas lights: one bulb lights up at a time) -->
+  <section id="tracks" aria-labelledby="tracks-title" class="wrap" style="background: #CEEAD6; padding-top: clamp(40px, 4.4cqi, 64px); padding-bottom: clamp(40px, 4.4cqi, 64px); border-bottom: 2px solid #202124">
+    <div class="head reveal" style="margin-bottom: 8px">
+      <h2 id="tracks-title" class="display h2">Seis <span style="color: #23853E">tracks.</span></h2>
+      <p class="lead" style="max-width: 40ch">Las charlas del día se agrupan en seis temas.</p>
+    </div>
+    <ul class="lights reveal" style="margin: 0; padding-left: 0; list-style: none">
+      <sc-for list="{{ tracks }}" as="t" hint-placeholder-count="6">
+        <li class="light" style="--c: {{ t.c }}; --t: {{ t.t }}; --d: {{ t.d }}">
+          <svg class="wire" aria-hidden="true" viewBox="0 0 100 26" preserveAspectRatio="none"><path d="M0 4 Q50 30 100 4" fill="none" stroke="#202124" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg>
+          <span class="bulb" aria-hidden="true"></span>
+          <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid #202124; border-radius: 9999px; background: #FFFFFF; color: #202124">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ t.icon }}"></path></svg>
+          </span>
+          <span style="font-family: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif; font-weight: 900; font-size: clamp(28px, 2.4cqi, 36px); line-height: 1; text-transform: uppercase">{{ t.name }}</span>
+        </li>
+      </sc-for>
+    </ul>
+  </section>
+
+  <!-- 05 Agenda (auditorio + 3 salones) -->
+  <section id="agenda" aria-labelledby="agenda-title" class="wrap sec" style="position: relative; background: #FFFFFF">
+    <svg aria-hidden="true" class="deco-wide float" width="56" height="56" viewBox="0 0 48 48" style="position: absolute; right: 48px; top: 56px"><path d="M18 8l-4 32M34 8l-4 32M8 18h32M6 30h32" stroke="#202124" stroke-width="11" stroke-linecap="round"></path><path d="M18 8l-4 32M34 8l-4 32M8 18h32M6 30h32" stroke="#EA4335" stroke-width="6" stroke-linecap="round"></path></svg>
+    <div class="head reveal">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <span class="pending" style="align-self: flex-start">Por anunciar</span>
+        <h2 id="agenda-title" class="display h2">Agenda<span style="color: #EA4335">.</span></h2>
+      </div>
+      <p class="lead" style="max-width: 40ch">Un auditorio y tres salones, de 9:00 a 18:00. Cada espacio lleva uno o más tracks.</p>
+    </div>
+    <div class="reveal" role="list" aria-label="El evento en números" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 0 32px; margin-bottom: 32px; border-top: 2px solid #202124; border-bottom: 2px solid #202124"><div role="listitem" style="display: flex; align-items: baseline; gap: 12px; padding: 12px 0"><span class="big count" style="--to: 4; font-size: clamp(64px, 6cqi, 96px); color: #EA4335"></span><span style="font-weight: 800; font-size: 18px; line-height: 24px">espacios: 1 auditorio y 3 salones</span></div><div role="listitem" style="display: flex; align-items: baseline; gap: 12px; padding: 12px 0"><span class="big count" style="--to: 6; font-size: clamp(64px, 6cqi, 96px); color: #EA4335"></span><span style="font-weight: 800; font-size: 18px; line-height: 24px">tracks</span></div><div role="listitem" style="display: flex; align-items: baseline; gap: 12px; padding: 12px 0"><span class="big count" style="--to: 9; font-size: clamp(64px, 6cqi, 96px); color: #EA4335"></span><span style="font-weight: 800; font-size: 18px; line-height: 24px">horas de charlas</span></div></div>
+    <div role="group" aria-label="Filtrar por espacio" style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px">
+      <sc-for list="{{ roomChips }}" as="c" hint-placeholder-count="5">
+        <button class="chip" type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="background: {{ c.bg }}; color: {{ c.fg }}">{{ c.label }}</button>
+      </sc-for>
+    </div>
+    <div class="reveal" style="overflow-x: auto; border: 2px solid #202124; border-radius: 20px; background: #F8F8F5">
+      <div style="min-width: {{ gridMin }}">
+        <div style="display: grid; grid-template-columns: {{ gridCols }}; border-bottom: 2px solid #202124; background: #FFFFFF">
+          <span class="eyebrow" style="padding: 16px 20px">Hora</span>
+          <sc-for list="{{ rooms }}" as="r" hint-placeholder-count="4">
+            <span style="display: flex; flex-direction: column; gap: 2px; padding: 16px 20px; border-left: 2px solid #202124">
+              <span class="big" style="font-size: 28px; line-height: 1">{{ r.name }}</span>
+              <span style="font-size: 14px; color: #4A4D52; font-weight: 600">{{ r.tracks }}</span>
+            </span>
+          </sc-for>
+        </div>
+        <div style="display: flex; align-items: center; gap: 20px; padding: 16px 20px; border-bottom: 2px solid #202124; background: #FAD2CF">
+          <span class="big" style="width: 72px; font-size: 32px">9:00</span>
+          <span style="font-weight: 800; font-size: 18px">Apertura · Auditorio</span>
+        </div>
+        <sc-for list="{{ slots }}" as="s" hint-placeholder-count="4">
+          <div style="display: grid; grid-template-columns: {{ gridCols }}; border-bottom: 2px solid #202124">
+            <span class="big" style="padding: 16px 20px; font-size: 32px; color: #4A4D52">[--:--]</span>
+            <sc-for list="{{ s.cells }}" as="c" hint-placeholder-count="4">
+              <span style="display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; border-left: 2px solid #202124">
+                <span style="font-weight: 800; color: #4A4D52">[Charla por anunciar]</span>
+                <span style="font-size: 14px; color: #4A4D52">[Speaker] · [Track]</span>
+              </span>
+            </sc-for>
+          </div>
+        </sc-for>
+        <div style="display: flex; align-items: center; gap: 20px; padding: 16px 20px; background: #FAD2CF">
+          <span class="big" style="width: 72px; font-size: 32px">18:00</span>
+          <span style="font-weight: 800; font-size: 18px">Cierre · Auditorio</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Speakers (filtra por track) -->
+  <section id="speakers" aria-labelledby="speakers-title" class="wrap sec">
+    <div class="head reveal">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <span class="pending" style="align-self: flex-start">Por anunciar</span>
+        <h2 id="speakers-title" class="display h2">Speakers<span style="color: #33A853">.</span></h2>
+      </div>
+      <p class="lead" style="max-width: 38ch">{{ speakersNote }}</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 24px">
+      <sc-for list="{{ speakers }}" as="p" hint-placeholder-count="6">
+        <article class="reveal" style="display: flex; flex-direction: column; background: #FFFFFF; border: 2px solid #202124; border-radius: 20px; overflow: hidden">
+          <div aria-hidden="true" style="display: grid; place-items: end center; aspect-ratio: 1 / 1; background: #FFF4D6; border-bottom: 2px solid #202124">
+            <svg width="70%" viewBox="0 -12 96 92" fill="#EFE4C8" stroke="#202124" stroke-width="2.5"><circle cx="48" cy="30" r="18"></circle><g transform="translate(30 -9) scale(0.62) rotate(-10 34 28)"><path d="M10 42 Q18 10 44 6 Q58 5 60 20 Q50 15 45 21 Q37 31 40 42 Z" fill="#EA4335" stroke="#202124" stroke-width="3" stroke-linejoin="round"></path><path d="M24 30 Q30 18 42 13" fill="none" stroke="#202124" stroke-width="2" stroke-linecap="round" opacity="0.35"></path><rect x="4" y="38" width="44" height="13" rx="6.5" fill="#FFFFFF" stroke="#202124" stroke-width="3"></rect><circle cx="58" cy="23" r="6.5" fill="#FFFFFF" stroke="#202124" stroke-width="3"></circle></g><path d="M12 80c4-20 18-30 36-30s32 10 36 30Z"></path></svg>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; padding: 20px">
+            <p class="eyebrow" style="color: #23853E">{{ p.track }}</p>
+            <h3 style="margin: 0; font-family: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif; font-weight: 900; font-size: 30px; line-height: 1; text-transform: uppercase; color: #4A4D52">[Speaker por anunciar]</h3>
+            <p style="margin: 0; color: #4A4D52">[Título de la charla]</p>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- 07 Ubicación -->
+  <section id="ubicacion" aria-labelledby="ubicacion-title" class="wrap sec" style="position: relative; overflow: hidden; background: #FAD2CF">
+    <svg aria-hidden="true" class="deco-wide float" width="48" height="48" viewBox="0 0 48 48" style="position: absolute; left: 47%; top: 40px"><g stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none"><path d="M24 6v36M8.4 15l31.2 18M8.4 33l31.2-18M19 9l5 5 5-5M19 39l5-5 5 5"></path></g></svg>
+    <svg aria-hidden="true" class="deco-wide float" width="40" height="40" viewBox="0 0 48 48" style="position: absolute; right: 3%; top: 32px"><path d="M24 5l5.6 12.2 13.3 1.4-10 9 2.9 13.1L24 34l-11.8 6.7 2.9-13.1-10-9 13.3-1.4z" fill="#FFFFFF" stroke="#202124" stroke-width="2" stroke-linejoin="round"></path></svg>
+    <svg aria-hidden="true" class="deco-wide float" width="44" height="30" viewBox="0 0 48 32" style="position: absolute; left: 46%; bottom: 40px"><g fill="#FFFFFF"><circle cx="8" cy="8" r="4"></circle><circle cx="24" cy="8" r="4"></circle><circle cx="40" cy="8" r="4"></circle><circle cx="8" cy="24" r="4"></circle><circle cx="24" cy="24" r="4"></circle><circle cx="40" cy="24" r="4"></circle></g></svg>
+    <div style="display: flex; flex-wrap: wrap; gap: 40px clamp(32px, 4.4cqi, 64px); align-items: stretch">
+      <div class="reveal" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+        <h2 id="ubicacion-title" class="display h2">Nos vemos<br><span style="color: #C5221F">en el Callao.</span></h2>
+        <div style="display: flex; flex-direction: column">
+          <div style="display: flex; align-items: center; gap: 16px; padding: 16px 0 18px; border-top: 2px solid #202124">
+            <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid #202124; border-radius: 9999px; background: #FFFFFF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C5221F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18 M5 21V10 M19 21V10 M9 21v-6 M15 21v-6 M3 10l9-6 9 6z"></path></svg></span>
+            <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+              <p class="eyebrow">Lugar</p>
+              <span class="big" style="font-size: clamp(30px, 2.8cqi, 40px); line-height: 1">Casa de la Juventud y la Cultura</span>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 16px; padding: 16px 0 18px; border-top: 2px solid #202124">
+            <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid #202124; border-radius: 9999px; background: #FFFFFF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C5221F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"></path></svg></span>
+            <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+              <p class="eyebrow">Dirección</p>
+              <span class="big" style="font-size: clamp(30px, 2.8cqi, 40px); line-height: 1">Av. Argentina 2430, Callao</span>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 16px; padding: 16px 0 18px; border-top: 2px solid #202124; border-bottom: 2px solid #202124">
+            <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid #202124; border-radius: 9999px; background: #FFFFFF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C5221F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5 M8 14h3 M13 14h3 M8 17h3"></path></svg></span>
+            <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+              <p class="eyebrow">Fecha y hora</p>
+              <span class="big" style="font-size: clamp(30px, 2.8cqi, 40px); line-height: 1">Sáb. 19 de dic. · 9:00 a 18:00</span>
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px">
+          <a class="btn btn--ink" href="https://www.google.com/maps/search/?api=1&amp;query=Casa%20de%20la%20Juventud%20y%20la%20Cultura%2C%20Av.%20Argentina%202430%2C%20Callao" style="min-height: 52px; padding: 0 28px; font-size: 18px">Cómo llegar</a>
+          <button class="btn btn--white" type="button" onClick="{{ copyAddress }}" style="min-height: 52px; padding: 0 28px; font: inherit; font-weight: 800; font-size: 18px">{{ addressLabel }}</button>
+        </div>
+      </div>
+      <a class="reveal maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Casa%20de%20la%20Juventud%20y%20la%20Cultura%2C%20Av.%20Argentina%202430%2C%20Callao" target="_blank" rel="noopener" aria-label="Abrir la ubicación en Google Maps" style="flex: 1 1 420px; min-width: 0; min-height: 380px; position: relative; display: block; overflow: hidden; background: #FFF4D6; border: 2px solid #202124; border-radius: 24px; box-shadow: 6px 6px 0 #202124; color: #202124; text-decoration: none">
+        <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa ilustrado: la Casa de la Juventud y la Cultura sobre la Av. Argentina, en el Callao" style="position: absolute; inset: 0; width: 100%; height: 100%"><rect width="600" height="420" fill="#FFF4D6"></rect><path d="M-10 30 Q160 6 300 26 T610 18" fill="none" stroke="#202124" stroke-width="44" stroke-linecap="round"></path><path d="M-10 30 Q160 6 300 26 T610 18" fill="none" stroke="#D2E3FC" stroke-width="39" stroke-linecap="round"></path><path d="M40 22 q10 -5 20 0 t20 0 M210 24 q10 -5 20 0 t20 0 M520 14 q10 -5 20 0 t20 0" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path><path d="M122 80 L110 420" fill="none" stroke="#202124" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"></path><path d="M236 70 L226 420" fill="none" stroke="#202124" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"></path><path d="M352 64 L346 420" fill="none" stroke="#202124" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"></path><path d="M0 150 L600 120" fill="none" stroke="#202124" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"></path><path d="M0 352 L600 312" fill="none" stroke="#202124" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"></path><path d="M0 420 L160 110" fill="none" stroke="#202124" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-10 262 L610 202" fill="none" stroke="#202124" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"></path><path d="M480 -10 L466 430" fill="none" stroke="#202124" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-10 92 Q300 58 610 72" fill="none" stroke="#202124" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"></path><path d="M122 80 L110 420" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><path d="M236 70 L226 420" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><path d="M352 64 L346 420" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><path d="M0 150 L600 120" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><path d="M0 352 L600 312" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><path d="M0 420 L160 110" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-10 262 L610 202" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"></path><path d="M480 -10 L466 430" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-10 92 Q300 58 610 72" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-10 262 L610 202" fill="none" stroke="#EFE4C8" stroke-width="2" stroke-dasharray="10 10"></path><g fill="#CEEAD6" stroke="#202124" stroke-width="2.5" stroke-linejoin="round"><rect x="132" y="272" width="80" height="56" rx="12"></rect><rect x="366" y="142" width="84" height="54" rx="12"></rect><rect x="488" y="332" width="100" height="74" rx="12"></rect></g><g fill="#33A853" stroke="#202124" stroke-width="2"><circle cx="152" cy="292" r="9"></circle><circle cx="178" cy="310" r="8"></circle><circle cx="196" cy="288" r="7"></circle><circle cx="388" cy="164" r="8"></circle><circle cx="428" cy="174" r="7"></circle><circle cx="512" cy="358" r="9"></circle><circle cx="556" cy="380" r="8"></circle></g><text x="450" y="219" transform="rotate(-5.5 450 219)" text-anchor="middle" dominant-baseline="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="11" letter-spacing="0.6" fill="#202124">AV. ARGENTINA</text><text x="472" y="300" transform="rotate(92 472 300)" text-anchor="middle" dominant-baseline="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="11" letter-spacing="0.6" fill="#202124">AV. ELMER FAUCETT</text><text x="420" y="68" transform="rotate(-1 420 68)" text-anchor="middle" dominant-baseline="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="10" letter-spacing="0.6" fill="#202124">AV. MORALES DUÁREZ</text><text x="150" y="16" transform="rotate(-4 150 16)" text-anchor="middle" dominant-baseline="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="11" letter-spacing="0.6" fill="#4A4D52">RÍO RÍMAC</text><text x="66" y="214" transform="rotate(0 66 214)" text-anchor="middle" dominant-baseline="middle" font-family="'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif" font-weight="900" font-size="30" letter-spacing="1.5" fill="#202124" paint-order="stroke" stroke="#FFF4D6" stroke-width="5" stroke-linejoin="round">CALLAO</text><text x="408" y="278" transform="rotate(0 408 278)" text-anchor="middle" dominant-baseline="middle" font-family="'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif" font-weight="900" font-size="24" letter-spacing="1.5" fill="#4A4D52" paint-order="stroke" stroke="#FFF4D6" stroke-width="5" stroke-linejoin="round">BELLAVISTA</text><g transform="translate(146 388)"><circle r="15" fill="#FFFFFF" stroke="#202124" stroke-width="2.5"></circle><path d="M-9 -2 L0 -7 L9 -2 L0 3 Z M-5 0 v5 q5 3 10 0 v-5" fill="none" stroke="#202124" stroke-width="2" stroke-linejoin="round"></path></g><text x="250" y="389" transform="rotate(0 250 389)" text-anchor="middle" dominant-baseline="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="10" letter-spacing="0.6" fill="#202124" paint-order="stroke" stroke="#FFF4D6" stroke-width="5" stroke-linejoin="round">U. NACIONAL DEL CALLAO</text><g stroke="#202124" stroke-width="2" stroke-linejoin="round"><path d="M300 236 Q304 214 298 196" fill="none" stroke-width="6" stroke-linecap="round"></path><path d="M300 236 Q304 214 298 196" fill="none" stroke="#EFE4C8" stroke-width="3" stroke-linecap="round"></path><g fill="#33A853"><path d="M298 196 q-16 -12 -32 0 q16 -4 32 2 Z"></path><path d="M298 196 q16 -14 32 -2 q-16 -2 -32 4 Z"></path><path d="M298 196 q-6 -18 -20 -20 q14 10 18 22 Z"></path><path d="M298 196 q10 -18 24 -20 q-14 10 -22 22 Z"></path></g></g><g transform="translate(566 36)"><circle r="18" fill="#FFFFFF" stroke="#202124" stroke-width="2.5"></circle><path d="M0 -12 L5 2 L0 -1 L-5 2 Z" fill="#EA4335" stroke="#202124" stroke-width="1.5" stroke-linejoin="round"></path><text x="0" y="10" transform="rotate(0 0 10)" text-anchor="middle" dominant-baseline="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="9" letter-spacing="0.6" fill="#202124">N</text></g><ellipse cx="240" cy="236" rx="16" ry="5" fill="#202124" opacity="0.18"></ellipse><g class="pinbob"><path d="M240 236 C226 214 214 202 214 186 a26 26 0 0 1 52 0 C266 202 254 214 240 236 Z" fill="#EA4335" stroke="#202124" stroke-width="3" stroke-linejoin="round"></path><circle cx="240" cy="186" r="9" fill="#FFFFFF" stroke="#202124" stroke-width="2.5"></circle></g><g transform="translate(140 108)"><rect width="200" height="50" rx="14" fill="#202124" transform="translate(4 4)"></rect><rect width="200" height="50" rx="14" fill="#FFFFFF" stroke="#202124" stroke-width="2.5"></rect><text x="100" y="18" transform="rotate(0 100 18)" text-anchor="middle" dominant-baseline="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="13" letter-spacing="0.6" fill="#202124">Casa de la Juventud</text><text x="100" y="34" transform="rotate(0 100 34)" text-anchor="middle" dominant-baseline="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="13" letter-spacing="0.6" fill="#202124">y la Cultura</text></g><path d="M240 158 L240 162" stroke="#202124" stroke-width="2.5"></path></svg>
+        <span class="mapchip" style="position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; background: #FFFFFF; border: 2px solid #202124; border-radius: 9999px; font-weight: 800; font-size: 15px">Abrir en Google Maps <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 08 Organizan -->
+  <section id="organizan" aria-labelledby="organizan-title" class="wrap" style="padding-top: clamp(40px, 4.4cqi, 64px); padding-bottom: clamp(40px, 4.4cqi, 64px); background: #FFFFFF; border-bottom: 2px solid #202124">
+    <div class="reveal" style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+      <h2 id="organizan-title" class="eyebrow">Lo hacen posible</h2>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px clamp(32px, 5cqi, 72px)">
+        <img src="/_blob/48a016fb22d6c4e2572bd7d3173e2c09" alt="Google Developer Group Open" style="display: block; height: clamp(52px, 5cqi, 72px); width: auto">
+        <span aria-hidden="true" style="width: 2px; height: 56px; background: #202124"></span>
+        <img src="/_blob/6e840783d8fb978999a1c1385714f628" alt="Google Developer Group Cloud Lima" style="display: block; height: clamp(52px, 5cqi, 72px); width: auto">
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 FAQ -->
+  <section id="faq" aria-labelledby="faq-title" class="wrap sec" style="position: relative; overflow: hidden; background: #FFF4D6">
+    <svg aria-hidden="true" class="deco-wide float" width="56" height="56" viewBox="0 0 48 48" style="position: absolute; left: 6%; bottom: 56px"><g stroke="#D2E3FC" stroke-width="4" stroke-linecap="round" fill="none"><path d="M24 6v36M8.4 15l31.2 18M8.4 33l31.2-18M19 9l5 5 5-5M19 39l5-5 5 5"></path></g></svg>
+    <svg aria-hidden="true" class="deco-wide float" width="44" height="44" viewBox="0 0 48 48" style="position: absolute; left: 26%; bottom: 120px"><path d="M24 5l5.6 12.2 13.3 1.4-10 9 2.9 13.1L24 34l-11.8 6.7 2.9-13.1-10-9 13.3-1.4z" fill="#FFFFFF" stroke="#202124" stroke-width="2" stroke-linejoin="round"></path></svg>
+    <div style="display: flex; flex-wrap: wrap; gap: 32px clamp(32px, 5cqi, 80px); align-items: flex-start">
+      <h2 id="faq-title" class="display h2 reveal" style="flex: 1 1 320px">Preguntas<br><span style="color: #23853E">frecuentes.</span></h2>
+      <div class="reveal" style="flex: 2 1 520px; min-width: 0; overflow: hidden; background: #FFFFFF; border: 2px solid #202124; border-radius: 24px; box-shadow: 6px 6px 0 #202124">
+        <div style="margin-bottom: -2px">
+          <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
+            <div style="border-bottom: 2px solid #202124">
+              <button class="row" type="button" onClick="{{ f.toggle }}" aria-expanded="{{ f.expanded }}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 24px; border: 0; background: transparent; color: #202124; cursor: pointer; text-align: left; font: inherit; font-weight: 800; font-size: 20px; line-height: 28px">
+                <span>{{ f.q }}</span>
+                <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid #202124; border-radius: 9999px; background: {{ f.iconBg }}; color: {{ f.iconFg }}; font-size: 22px; line-height: 1">{{ f.icon }}</span>
+              </button>
+              <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+                <p style="margin: 0; padding: 0 24px 22px; max-width: 60ch; font-size: 18px; line-height: 28px; color: #4A4D52">{{ f.a }}</p>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 Pasa la voz -->
+  <section id="pasa-la-voz" aria-labelledby="share-title" class="wrap sec" style="position: relative; overflow: hidden">
+    <svg aria-hidden="true" class="deco-wide float" width="48" height="48" viewBox="0 0 48 48" style="position: absolute; left: 50%; top: 48px"><g stroke="#D2E3FC" stroke-width="4" stroke-linecap="round" fill="none"><path d="M24 6v36M8.4 15l31.2 18M8.4 33l31.2-18M19 9l5 5 5-5M19 39l5-5 5 5"></path></g></svg>
+    <svg aria-hidden="true" class="deco-wide float" width="40" height="40" viewBox="0 0 48 48" style="position: absolute; right: 4%; bottom: 48px"><path d="M24 5l5.6 12.2 13.3 1.4-10 9 2.9 13.1L24 34l-11.8 6.7 2.9-13.1-10-9 13.3-1.4z" fill="#FFF4D6" stroke="#202124" stroke-width="2" stroke-linejoin="round"></path></svg>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px 64px">
+      <div class="reveal" style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <h2 id="share-title" class="display h2">Pasa <span style="color: #33A853">la voz.</span></h2>
+        <p class="lead" style="max-width: 42ch">Que nadie se quede sin su DevFest. Comparte el registro con tu equipo, tu comunidad y tus amigos.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
+          <sc-for list="{{ shares }}" as="s" hint-placeholder-count="3">
+            <a class="btn btn--white" href="{{ s.href }}" target="_blank" rel="noopener" style="min-height: 52px; padding: 0 22px 0 7px; font-size: 17px"><span aria-hidden="true" style="display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9999px; background: #202124; color: #FFFFFF; font-weight: 800; font-size: 15px">{{ s.glyph }}</span>{{ s.label }}</a>
+          </sc-for>
+        </div>
+      </div>
+      <div class="reveal" style="flex: 1 1 340px; min-width: 0; display: flex; justify-content: center; padding: 16px">
+        <figure class="postcard" aria-label="Vista previa de lo que compartes" style="margin: 0; width: min(100%, 400px); overflow: hidden; background: #FFFFFF; border: 2px solid #202124; border-radius: 24px; box-shadow: 6px 6px 0 #202124">
+          <div style="position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 28px 24px 18px; background: #FFF4D6; border-bottom: 2px solid #202124">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <span style="display: flex; align-items: center; gap: 13px; color: #202124"><svg aria-hidden="true" viewBox="-6 0 140 80" style="display: block; height: 48px; width: auto; flex: none"><path d="M16 40 L42 20" stroke="#202124" stroke-width="23" stroke-linecap="round"></path><path d="M16 40 L42 20" stroke="#FFF4D6" stroke-width="17" stroke-linecap="round"></path><path d="M16 40 L42 60" stroke="#202124" stroke-width="23" stroke-linecap="round"></path><path d="M16 40 L42 60" stroke="#33A853" stroke-width="17" stroke-linecap="round"></path><path d="M82 60 L108 40" stroke="#202124" stroke-width="23" stroke-linecap="round"></path><path d="M82 60 L108 40" stroke="#FFF4D6" stroke-width="17" stroke-linecap="round"></path><path d="M82 20 L108 40" stroke="#202124" stroke-width="23" stroke-linecap="round"></path><path d="M82 20 L108 40" stroke="#33A853" stroke-width="17" stroke-linecap="round"></path><g transform="translate(17 40) rotate(-8) scale(0.78)"><g fill="#EA4335" stroke="#202124" stroke-width="3" stroke-linejoin="round"><path d="M-2 3 L-13 21 L-6 19 L-3 25 L3 5 Z"></path><path d="M2 3 L11 22 L4 20 L2 26 L-3 5 Z"></path><path d="M0 0 C-6 -15 -25 -17 -23 -2 C-22 9 -8 7 0 0 Z"></path><path d="M0 0 C6 -15 25 -17 23 -2 C22 9 8 7 0 0 Z"></path><rect x="-6" y="-6" width="12" height="11" rx="4"></rect></g><path d="M-14 -6 Q-10 -9 -6 -6 M14 -6 Q10 -9 6 -6" fill="none" stroke="#202124" stroke-width="1.6" stroke-linecap="round" opacity="0.4"></path></g><g transform="translate(107 40) rotate(8) scale(0.78)"><g fill="#EA4335" stroke="#202124" stroke-width="3" stroke-linejoin="round"><path d="M-2 3 L-13 21 L-6 19 L-3 25 L3 5 Z"></path><path d="M2 3 L11 22 L4 20 L2 26 L-3 5 Z"></path><path d="M0 0 C-6 -15 -25 -17 -23 -2 C-22 9 -8 7 0 0 Z"></path><path d="M0 0 C6 -15 25 -17 23 -2 C22 9 8 7 0 0 Z"></path><rect x="-6" y="-6" width="12" height="11" rx="4"></rect></g><path d="M-14 -6 Q-10 -9 -6 -6 M14 -6 Q10 -9 6 -6" fill="none" stroke="#202124" stroke-width="1.6" stroke-linecap="round" opacity="0.4"></path></g></svg><span style="display: flex; flex-direction: column; gap: 3px; font-family: Inter, system-ui, sans-serif; line-height: 1; text-transform: none"><span style="font-weight: 600; font-size: 26px; letter-spacing: -0.01em">DevFest</span><span style="font-weight: 500; font-size: 16px; color: #4A4D52">Open Lima 2026</span></span></span>
+              <span class="eyebrow" style="font-size: 12px">Open Lima 2026 · 19 dic · Callao</span>
+            </div>
+            <svg aria-hidden="true" width="40" height="40" viewBox="0 0 48 48"><g stroke="#D2E3FC" stroke-width="4" stroke-linecap="round" fill="none"><path d="M24 6v36M8.4 15l31.2 18M8.4 33l31.2-18M19 9l5 5 5-5M19 39l5-5 5 5"></path></g></svg>
+          </div>
+          <figcaption style="display: flex; flex-direction: column; gap: 12px; padding: 20px 24px 24px">
+            <p style="margin: 0; font-weight: 700; font-size: 18px; line-height: 26px">Me registré al DevFest Open Lima 2026: sábado 19 de diciembre en el Callao. ¡Únete!</p>
+            <span style="display: flex; align-items: center; gap: 8px; color: #4A4D52; font-size: 14px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"></path></svg>gdg.community.dev/e/m87s7r</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 Footer -->
+  <footer class="wrap" style="background: #202124; color: #FFFFFF; padding-top: 56px; padding-bottom: 32px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 64px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.3)">
+      <div style="display: flex; flex-direction: column; gap: 20px; max-width: 420px">
+        <span style="display: flex; align-items: center; gap: 18px; color: #FFFFFF"><svg aria-hidden="true" viewBox="-6 0 140 80" style="display: block; height: 64px; width: auto; flex: none"><path d="M16 40 L42 20" stroke="#202124" stroke-width="23" stroke-linecap="round"></path><path d="M16 40 L42 20" stroke="#FFF4D6" stroke-width="17" stroke-linecap="round"></path><path d="M16 40 L42 60" stroke="#202124" stroke-width="23" stroke-linecap="round"></path><path d="M16 40 L42 60" stroke="#33A853" stroke-width="17" stroke-linecap="round"></path><path d="M82 60 L108 40" stroke="#202124" stroke-width="23" stroke-linecap="round"></path><path d="M82 60 L108 40" stroke="#FFF4D6" stroke-width="17" stroke-linecap="round"></path><path d="M82 20 L108 40" stroke="#202124" stroke-width="23" stroke-linecap="round"></path><path d="M82 20 L108 40" stroke="#33A853" stroke-width="17" stroke-linecap="round"></path><g transform="translate(17 40) rotate(-8) scale(0.78)"><g fill="#EA4335" stroke="#202124" stroke-width="3" stroke-linejoin="round"><path d="M-2 3 L-13 21 L-6 19 L-3 25 L3 5 Z"></path><path d="M2 3 L11 22 L4 20 L2 26 L-3 5 Z"></path><path d="M0 0 C-6 -15 -25 -17 -23 -2 C-22 9 -8 7 0 0 Z"></path><path d="M0 0 C6 -15 25 -17 23 -2 C22 9 8 7 0 0 Z"></path><rect x="-6" y="-6" width="12" height="11" rx="4"></rect></g><path d="M-14 -6 Q-10 -9 -6 -6 M14 -6 Q10 -9 6 -6" fill="none" stroke="#202124" stroke-width="1.6" stroke-linecap="round" opacity="0.4"></path></g><g transform="translate(107 40) rotate(8) scale(0.78)"><g fill="#EA4335" stroke="#202124" stroke-width="3" stroke-linejoin="round"><path d="M-2 3 L-13 21 L-6 19 L-3 25 L3 5 Z"></path><path d="M2 3 L11 22 L4 20 L2 26 L-3 5 Z"></path><path d="M0 0 C-6 -15 -25 -17 -23 -2 C-22 9 -8 7 0 0 Z"></path><path d="M0 0 C6 -15 25 -17 23 -2 C22 9 8 7 0 0 Z"></path><rect x="-6" y="-6" width="12" height="11" rx="4"></rect></g><path d="M-14 -6 Q-10 -9 -6 -6 M14 -6 Q10 -9 6 -6" fill="none" stroke="#202124" stroke-width="1.6" stroke-linecap="round" opacity="0.4"></path></g></svg><span style="display: flex; flex-direction: column; gap: 3px; font-family: Inter, system-ui, sans-serif; line-height: 1; text-transform: none"><span style="font-weight: 600; font-size: 32px; letter-spacing: -0.01em">DevFest</span><span style="font-weight: 500; font-size: 20px; color: rgba(255,255,255,0.75)">Open Lima 2026</span></span></span>
+        <a class="btn btn--green" href="https://gdg.community.dev/e/m87s7r/" style="align-self: flex-start; min-height: 52px; padding: 0 22px 0 26px; gap: 8px; font-size: 18px; border-color: #33A853">Regístrate gratis<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 32px 64px">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <p class="eyebrow" style="color: #33A853">Evento</p>
+          <a href="#tracks" style="color: #FFFFFF; text-decoration: none; font-weight: 600">Tracks</a>
+          <a href="#agenda" style="color: #FFFFFF; text-decoration: none; font-weight: 600">Agenda</a>
+          <a href="#speakers" style="color: #FFFFFF; text-decoration: none; font-weight: 600">Speakers</a>
+          <a href="#ubicacion" style="color: #FFFFFF; text-decoration: none; font-weight: 600">Ubicación</a>
+        </div>
+      </div>
+    </div>
+    <p style="margin: 0; padding-top: 24px; font-size: 14px; line-height: 20px; color: rgba(255,255,255,0.8)">Organizan GDG Open Lima &amp; GDG Cloud Lima · Hecho por la comunidad, para la comunidad.</p>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { menuOpen: false, addrCopied: false, room: null, faq: 0 };
+  }
+  componentDidMount() {
+    var self = this;
+    this.timer = setInterval(function () { self.forceUpdate(); }, 1000);
+    this.t0 = Date.now();
+    var tick = function () { self.forceUpdate(); if (Date.now() - self.t0 < 2000) self.raf = requestAnimationFrame(tick); };
+    this.raf = requestAnimationFrame(tick);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+    cancelAnimationFrame(this.raf);
+  }
+  copy(text, key) {
+    var self = this;
+    try {
+      navigator.clipboard.writeText(text).then(function () { var o = {}; o[key] = true; self.setState(o); }, function () {});
+    } catch (e) {}
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var now = Date.now();
+    var start = Date.parse('2026-12-19T14:00:00Z');
+    var cfsEnd = Date.parse('2026-12-07T04:59:00Z');
+    var left = Math.max(0, start - now);
+    var cl = Math.max(0, cfsEnd - now);
+    var still = false;
+    try { still = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    var p = still ? 1 : Math.min(1, (now - (this.t0 || now)) / 1800);
+    var ease = 1 - Math.pow(1 - p, 3);
+    var TR = [
+      { id: 'ia', name: 'IA' }, { id: 'web', name: 'Web' }, { id: 'cloud', name: 'Cloud' },
+      { id: 'mobile', name: 'Mobile' }, { id: 'sec', name: 'Cybersecurity' }, { id: 'skills', name: 'Tech Skills & No Code' }
+    ];
+    var ROOMS = [
+      { id: 'aud', name: 'Auditorio', tracks: '[Tracks por asignar]' },
+      { id: 's1', name: 'Salón 1', tracks: '[Tracks por asignar]' },
+      { id: 's2', name: 'Salón 2', tracks: '[Tracks por asignar]' },
+      { id: 's3', name: 'Salón 3', tracks: '[Tracks por asignar]' }
+    ];
+    var rooms = ROOMS.filter(function (r) { return !st.room || st.room === r.id; });
+    var ICONS = {
+      ia: 'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z M19 3v4 M17 5h4',
+      web: 'M3 5h18v14H3z M3 9h18 M10 13l-2 2 2 2 M14 13l2 2-2 2',
+      cloud: 'M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z',
+      mobile: 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M11 18h2',
+      sec: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4',
+      skills: 'M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M16.5 13v7 M13 16.5h7'
+    };
+    var FAQ = [
+      { q: '¿Cuánto cuesta?', a: 'Nada. El registro es gratuito en la página oficial del evento en gdg.community.dev.' },
+      { q: '¿Cuándo y dónde es?', a: 'El sábado 19 de diciembre de 2026, de 9:00 a. m. a 6:00 p. m., en la Casa de la Juventud y la Cultura (Av. Argentina 2430, Callao).' },
+      { q: '¿Quién organiza?', a: 'GDG Open Lima y GDG Cloud Lima, dos comunidades Google Developer Groups de Lima.' },
+      { q: '¿Qué temas habrá?', a: 'Seis tracks: IA, Web, Cloud, Mobile, Cybersecurity y Tech Skills & No Code.' },
+      { q: '¿Cuál es el lema de este año?', a: 'Crea, protege y escala: desarrolladores y creadores en la era de los agentes.' },
+      { q: '¿Cómo llego?', a: 'La Casa de la Juventud y la Cultura está en la Av. Argentina 2430, Callao. En la sección Ubicación tienes el enlace a Google Maps.' }
+    ];
+    var flakes = [];
+    for (var i = 0; i < 28; i++) {
+      var size = 6 + (i * 7) % 9;
+      flakes.push({ left: ((i * 37) % 100) + '%', size: size + 'px', dur: (9 + (i * 5) % 9) + 's', delay: (-((i * 13) % 17)) + 's' });
+    }
+    return {
+      menuOpen: st.menuOpen,
+      menuExpanded: st.menuOpen ? 'true' : 'false',
+      menuLabel: st.menuOpen ? 'Cerrar menú' : 'Abrir menú',
+      toggleMenu: function () { self.setState({ menuOpen: !st.menuOpen }); },
+      closeMenu: function () { self.setState({ menuOpen: false }); },
+      navItems: [
+        { href: '#tracks', label: 'Tracks' }, { href: '#agenda', label: 'Agenda' }, { href: '#speakers', label: 'Speakers' },
+        { href: '#ubicacion', label: 'Ubicación' }, { href: '#faq', label: 'FAQ' }
+      ],
+      flakes: flakes,
+      countdownLabel: left > 0 ? 'Faltan' : 'El DevFest es hoy',
+      days: Math.round(Math.floor(left / 86400000) * ease),
+      regs: Math.round(3000 * ease).toLocaleString('en-US'),
+      clock: pad(Math.floor(left / 3600000) % 24) + ' h  ' + pad(Math.floor(left / 60000) % 60) + ' min  ' + pad(Math.floor(left / 1000) % 60) + ' s',
+      showCfs: now < cfsEnd,
+      cfsLeft: Math.floor(cl / 86400000) + 'd ' + pad(Math.floor(cl / 3600000) % 24) + 'h ' + pad(Math.floor(cl / 60000) % 60) + 'm',
+      tracks: TR.map(function (t, i) {
+        var LIGHT = [['#EA4335', '#FAD2CF'], ['#4285F4', '#D2E3FC'], ['#FBBC04', '#FEEFC3']][i % 3];
+        return { name: t.name, icon: ICONS[t.id], c: LIGHT[0], t: LIGHT[1], d: (i * 0.8).toFixed(1) + 's' };
+      }),
+      roomChips: [{ id: null, name: 'Todos los espacios' }].concat(ROOMS).map(function (r) {
+        var on = st.room === r.id;
+        return { label: r.name, pressed: on ? 'true' : 'false', bg: on ? '#202124' : '#FFFFFF', fg: on ? '#FFFFFF' : '#202124',
+          pick: function () { self.setState({ room: r.id }); } };
+      }),
+      rooms: rooms,
+      gridCols: '112px repeat(' + rooms.length + ', minmax(0, 1fr))',
+      gridMin: rooms.length > 1 ? '880px' : '0px',
+      slots: [1, 2, 3, 4].map(function () { return { cells: rooms.map(function (r) { return { room: r.id }; }) }; }),
+      speakers: TR.map(function (t) { return { track: t.name }; }),
+      speakersNote: 'Conoce a quienes compartirán su experiencia en los seis tracks.',
+      addressLabel: st.addrCopied ? '¡Dirección copiada!' : 'Copiar dirección',
+      copyAddress: function () { self.copy('Casa de la Juventud y la Cultura, Av. Argentina 2430, Callao', 'addrCopied'); },
+      faqs: FAQ.map(function (f, i) {
+        var open = st.faq === i;
+        return { q: f.q, a: f.a, open: open, expanded: open ? 'true' : 'false', icon: open ? '−' : '+',
+          iconBg: open ? '#33A853' : '#FFFFFF', iconFg: open ? '#FFFFFF' : '#202124',
+          toggle: function () { self.setState({ faq: st.faq === i ? -1 : i }); } };
+      }),
+      shares: [
+        { glyph: 'f', label: 'Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fgdg.community.dev%2Fe%2Fm87s7r%2F' },
+        { glyph: 'X', label: 'X', href: 'https://twitter.com/intent/tweet?text=Me%20registr%C3%A9%20al%20DevFest%20Open%20Lima%202026%3A%20s%C3%A1bado%2019%20de%20diciembre%20en%20el%20Callao.%20%C2%A1%C3%9Anete!&url=https%3A%2F%2Fgdg.community.dev%2Fe%2Fm87s7r%2F' },
+        { glyph: 'in', label: 'LinkedIn', href: 'https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fgdg.community.dev%2Fe%2Fm87s7r%2F' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

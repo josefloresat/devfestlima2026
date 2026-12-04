@@ -1,0 +1,23 @@
+<!-- @dsCard group="Marca" height=220 subtitle="Dino pixel quieto, en tamaños de referencia" -->
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Mascot — preview</title>
+<style>
+  .mascot-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-8); }
+  .mascot { image-rendering: pixelated; display: block; }
+  .ground { padding: 0 var(--space-4); border-bottom: var(--border-ui) solid var(--ink-primary); }
+  .avatar { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: var(--tint-green); border: var(--border-ui) solid var(--ink-primary); }
+</style>
+</head>
+<body>
+<div class="df-stage df-stage--col">
+  <div class="mascot-row">
+    <div class="ground"><img class="mascot" src="/_blob/454528657eecccac1a5b2472e2c5015a" width="128" height="96" alt="Dino pixel con gorro de Santa"></div>
+    <img class="mascot" src="/_blob/454528657eecccac1a5b2472e2c5015a" width="64" height="48" alt="Dino pixel a 64px">
+    <img class="mascot" src="/_blob/454528657eecccac1a5b2472e2c5015a" width="32" height="24" alt="Dino pixel a 32px">
+    <span class="avatar"><img class="mascot" src="/_blob/454528657eecccac1a5b2472e2c5015a" width="48" height="36" alt="Dino pixel como avatar"></span>
+  </div>
+  <p class="df-caption">128px sobre suelo · 64px · 32px · avatar.</p>
+</div>
+</body>
+</html>
